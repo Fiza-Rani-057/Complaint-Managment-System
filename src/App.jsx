@@ -18,10 +18,13 @@
 
 // export default App;
 
-import Sidebar from "./Components/adminSidebar";
+// import Sidebar from "./Components/adminSidebar";
+import StatsCards from "./Components/adminStats";
 function App(){
   return(
- <Sidebar/>
+//  <Sidebar/>
+  <StatsCards/>
+ 
   )
    
 }
