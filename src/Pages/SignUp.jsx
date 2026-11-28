@@ -7,8 +7,31 @@ function SignUp({ onSignin }) {
   const [showpassword, setShowpassword] = useState(false);
   const [confirm, setconfirm] = useState("");
   const [showConfirm, setShowConfirm] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState({});
 
+  const handleSignIn = (e) => {
+    e.preventDefault();
+    let newErrors = {};
+    if (!name.trim()) {
+      newErrors.name = "Name is required";
+    }
+
+    if (!email.trim()) {
+      newErrors.email = "Email is required";
+    }
+
+    if (!password) {
+      newErrors.password = "Password is required";
+    }
+
+    if (!confirm) {
+      newErrors.confirm = "Confirm password is required";
+    } else if (confirm !== password) {
+      newErrors.confirm = "Passwords don't match";
+    }
+
+    setError(newErrors);
+  };
   return (
     <div className="min-h-screen w-full bg-[#0D0E10] flex items-center justify-center p-0 font-sans">
       <div className="relative w-full min-h-screen bg-white overflow-hidden flex flex-col md:flex-row">
@@ -47,7 +70,7 @@ function SignUp({ onSignin }) {
               Sign up to get started with your dashboard
             </p>
 
-            <form className="space-y-4">
+            <form className="space-y-4" noValidate onSubmit={handleSignIn}>
               {/* Full Name */}
               <div className="relative">
                 <input
@@ -57,6 +80,9 @@ function SignUp({ onSignin }) {
                   placeholder="Full Name"
                   className="w-full h-11 pl-4 pr-10 text-sm text-[#111827] placeholder-[#6B7280] bg-white border border-[#D1D5DB] rounded-lg outline-none focus:border-[#090A0C] transition-colors"
                 />
+                {error.name && (
+                  <p className="text-red-500 text-xs mt-1">{error.name}</p>
+                )}
 
                 <i className="fa-solid fa-user text-sm text-[#374151] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
@@ -70,6 +96,9 @@ function SignUp({ onSignin }) {
                   placeholder="Email Address"
                   className="w-full h-11 pl-4 pr-10 text-sm text-[#111827] placeholder-[#6B7280] bg-white border border-[#D1D5DB] rounded-lg outline-none focus:border-[#090A0C] transition-colors"
                 />
+                {error.email && (
+                  <p className="text-red-500 text-xs mt-1">{error.email}</p>
+                )}
 
                 <i className="fa-solid fa-envelope text-sm text-[#374151] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
@@ -83,7 +112,9 @@ function SignUp({ onSignin }) {
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full h-11 pl-4 pr-20 text-sm text-[#111827] placeholder-[#6B7280] bg-white border border-[#D1D5DB] rounded-lg outline-none focus:border-[#090A0C] transition-colors"
                 />
-
+                {error.password && (
+                  <p className="text-red-500 text-xs mt-1">{error.password}</p>
+                )}
                 <button
                   type="button"
                   onClick={() => setShowpassword(!showpassword)}
@@ -101,18 +132,12 @@ function SignUp({ onSignin }) {
                   type={showConfirm ? "text" : "password"}
                   placeholder="Confirm Password"
                   value={confirm}
-                  onChange={(e) => {
-                    setconfirm(e.target.value);
-
-                    if (e.target.value !== password) {
-                      setError("Passwords do not match!");
-                    } else {
-                      setError("");
-                    }
-                  }}
+                  onChange={(e) => setconfirm(e.target.value)}
                   className="w-full h-11 pl-4 pr-20 text-sm text-[#111827] placeholder-[#6B7280] bg-white border border-[#D1D5DB] rounded-lg outline-none focus:border-[#090A0C] transition-colors"
                 />
-
+                {error.confirm && (
+                  <p className="text-red-500 text-xs mt-1">{error.confirm}</p>
+                )}
                 <button
                   type="button"
                   onClick={() => setShowConfirm(!showConfirm)}
@@ -123,9 +148,6 @@ function SignUp({ onSignin }) {
                   </span>
                 </button>
               </div>
-
-              {/* Error Message */}
-              {error && <p className="text-red-500 text-xs">{error}</p>}
 
               {/* Terms Checkbox */}
               <div className="flex items-center pt-1 pb-2 text-xs">
@@ -140,12 +162,11 @@ function SignUp({ onSignin }) {
 
               {/* Sign Up Button */}
               <button
-                type="button"
-                className="w-full h-11 bg-[#0F1012] hover:bg-[#1F2126] text-white text-sm font-medium rounded-lg transition-colors"
+                type="submit"
+                className="w-full h-11 bg-[#0F1012] hover:bg-[#1F2126] text-white text-sm font-medium rounded-lg transition-colors hover:cursor-pointer"
               >
                 Sign Up
               </button>
-
               {/* Google Button */}
               <button
                 type="button"
