@@ -20,10 +20,10 @@ function ComplaintsTable() {
               <th className="py-3 px-3 w-10">
                 <input type="checkbox" className="rounded border-[#D1D5DB]" />
               </th>
-              <th className="py-3 px-3 font-semibold">Complaint</th>
-              <th className="py-3 px-3 font-semibold">Manage</th>
-              <th className="py-3 px-3 font-semibold">Status</th>
-              <th className="py-3 px-3 font-semibold">Action</th>
+              <th className="py-3 px-3 font-bold text-black">Complaint</th>
+              <th className="py-3 px-3 font-bold text-black">Manage</th>
+              <th className="py-3 px-3 font-bold text-black">Status</th>
+              <th className="py-3 px-3 font-bold text-black">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#F3F4F6] text-[#374151]">
