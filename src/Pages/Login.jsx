@@ -28,7 +28,9 @@ function Login({ onSignUp }) {
           }}
         >
           {/* Top Logo */}
-
+          <h1 className="text-2xl font-extrabold tracking-tight">
+            Core <span className="text-[#E6FF00]">Resolve</span>
+          </h1>
           {/* Center Welcome Copy */}
           <div className="mt-10 py-12 pr-6 ml-5">
             <h1

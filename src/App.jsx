@@ -1,19 +1,28 @@
-import { useState } from "react";
-import Login from "./Pages/Login";
-import SignUp from "./Pages/SignUp";
+// import { useState } from "react";
+// import Login from "./Pages/Login";
+// import SignUp from "./Pages/SignUp";
 
-function App() {
-  const [signUp, setSignUp] = useState(false);
+// function App() {
+//   const [signUp, setSignUp] = useState(false);
 
-  return (
-    <>
-      {signUp ? (
-        <SignUp onSignin={() => setSignUp(false)} />
-      ) : (
-        <Login onSignUp={() => setSignUp(true)} />
-      )}
-    </>
-  );
+//   return (
+//     <>
+//       {signUp ? (
+//         <SignUp onSignin={() => setSignUp(false)} />
+//       ) : (
+//         <Login onSignUp={() => setSignUp(true)} />
+//       )}
+//     </>
+//   );
+// }
+
+// export default App;
+
+import Sidebar from "./Components/adminSidebar";
+function App(){
+  return(
+ <Sidebar/>
+  )
+   
 }
-
 export default App;
