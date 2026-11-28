@@ -12,6 +12,8 @@ function SignUp({ onSignin }) {
   const [success, setSuccess] = useState(false);
   const handleSignIn = async (e) => {
     e.preventDefault();
+    setError({});
+    setSuccess(false);
     let newErrors = {};
     if (!name.trim()) {
       newErrors.name = "Name is required";
@@ -179,10 +181,12 @@ function SignUp({ onSignin }) {
               {success && (
                 <div className="flex items-center gap-3 p-3 rounded-lg bg-green-100 text-green-700 border border-green-300">
                   <i className="fa-solid fa-circle-check text-lg"></i>
-                  <p className="text-sm font-medium">Account Created Sucessfully</p>
+                  <p className="text-sm font-medium">
+                    Account Created Sucessfully
+                  </p>
                   <button
                     type="button"
-                    onClick={() => setSuccess("")}
+                    onClick={() => setSuccess(false)}
                     className="ml-auto"
                   >
                     <i className="fa-solid fa-xmark"></i>
@@ -209,7 +213,9 @@ function SignUp({ onSignin }) {
                 <span>Sign Up with Google</span>
               </button>
             </form>
-
+            {error.general && (
+              <p className="text-red-500 text-xs mt-2">{error.general}</p>
+            )}
             {/* Login Footer */}
             <p className="text-center text-xs text-[#374151] mt-6">
               Already have an account?{" "}
