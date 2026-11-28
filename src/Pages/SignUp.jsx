@@ -1,4 +1,5 @@
 import { useState } from "react";
+import google3D from "../assets/google-logo.jpg";
 function SignUp({ onSignin }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -11,7 +12,6 @@ function SignUp({ onSignin }) {
   return (
     <div className="min-h-screen w-full bg-[#0D0E10] flex items-center justify-center p-0 font-sans">
       <div className="relative w-full min-h-screen bg-white overflow-hidden flex flex-col md:flex-row">
-
         {/* Left Dark Panel */}
         <div className="w-full md:w-[48%] bg-[#090A0C] text-white p-8 sm:p-10 flex flex-col justify-between relative z-10">
           <div className="mt-10 pr-6 ml-5">
@@ -24,8 +24,11 @@ function SignUp({ onSignin }) {
             </h2>
           </div>
 
-          <div className="space-y-3 text-gray-300 mb-28 ml-5
-          " style={{font: "18px"}}>
+          <div
+            className="space-y-3 text-gray-300 mb-28 ml-5
+          "
+            style={{ font: "18px" }}
+          >
             <p>✓ Create Your Account in Seconds</p>
             <p>✓ Submit Complaints Easily</p>
             <p>✓ Track Real-Time Status Updates</p>
@@ -36,7 +39,6 @@ function SignUp({ onSignin }) {
         {/* Right Side Sign Up Form */}
         <div className="w-full md:w-[52%] bg-white px-4 sm:px-8 py-12 sm:pr-16 flex flex-col justify-center">
           <div className="w-full max-w-sm mx-auto">
-
             <h1 className="text-3xl font-bold text-[#111827] tracking-tight">
               Create Account
             </h1>
@@ -46,7 +48,6 @@ function SignUp({ onSignin }) {
             </p>
 
             <form className="space-y-4">
-
               {/* Full Name */}
               <div className="relative">
                 <input
@@ -124,11 +125,7 @@ function SignUp({ onSignin }) {
               </div>
 
               {/* Error Message */}
-              {error && (
-                <p className="text-red-500 text-xs">
-                  {error}
-                </p>
-              )}
+              {error && <p className="text-red-500 text-xs">{error}</p>}
 
               {/* Terms Checkbox */}
               <div className="flex items-center pt-1 pb-2 text-xs">
@@ -154,10 +151,13 @@ function SignUp({ onSignin }) {
                 type="button"
                 className="w-full h-11 bg-white hover:bg-gray-50 text-[#111827] text-sm font-medium border border-[#9CA3AF] rounded-lg flex items-center justify-center gap-2.5 transition-colors"
               >
-                <i className="fa-brands fa-google text-base text-[#EA4335]" />
+                <img
+                  src={google3D}
+                  alt="Google"
+                  className="w-5 h-5 object-contain shrink-0"
+                />
                 <span>Sign Up with Google</span>
               </button>
-
             </form>
 
             {/* Login Footer */}
@@ -171,7 +171,6 @@ function SignUp({ onSignin }) {
                 Sign In
               </button>
             </p>
-
           </div>
         </div>
       </div>
