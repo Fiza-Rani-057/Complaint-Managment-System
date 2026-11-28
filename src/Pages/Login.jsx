@@ -1,5 +1,6 @@
 import { useState } from "react";
-function Login({onSignUp}) {
+import google3D from "../assets/google-logo.jpg";
+function Login({ onSignUp }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPasword, setshowPasword] = useState("");
@@ -17,7 +18,7 @@ function Login({onSignUp}) {
           {/* Top Logo */}
 
           {/* Center Welcome Copy */}
-          <div className="mt-10 py-12 pr-6">
+          <div className="mt-10 py-12 pr-6 ml-5">
             <h1
               className="text-5xl sm:text-6xl font-extrabold 
             tracking-wide text-white uppercase leading-tight mt-6"
@@ -34,7 +35,7 @@ function Login({onSignUp}) {
             </h2>
           </div>
           <div
-            className="space-y-3 text-gray-300  mb-25"
+            className="space-y-3 text-gray-300 ml-5 mb-25"
             style={{ font: "18px" }}
           >
             <p>✓ Submit Complaints Easily</p>
@@ -126,9 +127,14 @@ function Login({onSignUp}) {
                 className="w-full h-11 bg-white hover:bg-gray-50 text-[#111827] text-sm font-medium border border-[#9CA3AF] rounded-lg flex items-center justify-center gap-2.5 transition-colors"
               >
                 <span className="font-extrabold text-base bg-gradient-to-tr from-[#4285F4] via-[#EA4335] to-[#FBBC05] bg-clip-text text-transparent">
-                  G
+                  <img
+                    src={google3D}
+                    alt="Google"
+                    className="w-5 h-5 object-contain shrink-0"
+                  />
                 </span>
-                <span>Sign In with other</span>
+                <span className="hover:cursor-pointer">
+                  Sign In with other</span>
               </button>
             </form>
 
