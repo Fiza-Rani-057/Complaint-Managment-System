@@ -1,3 +1,4 @@
+import supabase from "./supabase";
 import { useState } from "react";
 import google3D from "../assets/google-logo.jpg";
 function SignUp({ onSignin }) {
@@ -8,8 +9,8 @@ function SignUp({ onSignin }) {
   const [confirm, setconfirm] = useState("");
   const [showConfirm, setShowConfirm] = useState(false);
   const [error, setError] = useState({});
-
-  const handleSignIn = (e) => {
+  const [success, setSuccess] = useState(false);
+  const handleSignIn = async (e) => {
     e.preventDefault();
     let newErrors = {};
     if (!name.trim()) {
@@ -31,6 +32,24 @@ function SignUp({ onSignin }) {
     }
 
     setError(newErrors);
+    if (Object.keys(newErrors).length > 0) {
+      return;
+    }
+    const { data, error: signUpError } = await supabase.auth.signUp({
+      email: email.trim(),
+      password: password,
+      options: {
+        data: {
+          full_name: name.trim(),
+          role: "student",
+        },
+      },
+    });
+    if (signUpError) {
+      setError({ general: signUpError.message });
+      return;
+    }
+    setSuccess(true);
   };
   return (
     <div className="min-h-screen w-full bg-[#0D0E10] flex items-center justify-center p-0 font-sans">
@@ -157,7 +176,19 @@ function SignUp({ onSignin }) {
                   <span>I agree to the Terms &amp; Conditions</span>
                 </label>
               </div>
-
+              {success && (
+                <div className="flex items-center gap-3 p-3 rounded-lg bg-green-100 text-green-700 border border-green-300">
+                  <i className="fa-solid fa-circle-check text-lg"></i>
+                  <p className="text-sm font-medium">Account Created Sucessfully</p>
+                  <button
+                    type="button"
+                    onClick={() => setSuccess("")}
+                    className="ml-auto"
+                  >
+                    <i className="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+              )}
               {/* Sign Up Button */}
               <button
                 type="submit"
