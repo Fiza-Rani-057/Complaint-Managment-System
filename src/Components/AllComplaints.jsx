@@ -2,7 +2,7 @@ function ComplaintsTable() {
   return (
     <section className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl p-5 shadow-md space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-bold text-[#111827]">
+        <h2 className=" font-bold text-[#111827] text-2xl">
           Manage Complaints
         </h2>
         <div className="flex items-center gap-2 text-xs font-medium text-[#4B5563]">
