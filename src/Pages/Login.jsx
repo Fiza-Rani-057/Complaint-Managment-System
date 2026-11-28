@@ -32,7 +32,7 @@ function Login({ onSignUp }) {
           <div className="mt-10 py-12 pr-6 ml-5">
             <h1
               className="text-5xl sm:text-6xl font-extrabold 
-            tracking-wide text-white uppercase leading-tight mt-3 "
+            tracking-wide text-white uppercase leading-tight mt-3   "
             >
               WELCOME
             </h1>
@@ -40,12 +40,12 @@ function Login({ onSignUp }) {
               className="mt-3 text-base 
               sm:text-lg font-bold tracking-wider
              text-[#E6FF00] uppercase leading-snug max-w-xs
-             mb-0"
+             mb-0  ml-3"
             >
               COMPLAINT MANAGEMENT SYSTEM
             </h2>
             <div
-              className="space-y-3 text-gray-300  mt-6"
+              className="space-y-3 text-gray-300 ml-3  mt-6"
               style={{ font: "18px" }}
             >
               <p>✓ Submit Complaints Easily</p>

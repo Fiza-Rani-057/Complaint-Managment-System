@@ -38,15 +38,15 @@ function SignUp({ onSignin }) {
         {/* Left Dark Panel */}
         <div className="w-full md:w-[48%] bg-[#090A0C] text-white p-8 sm:p-10 flex flex-col justify-between relative z-10">
           <div className="mt-10 pr-6 ml-5">
-            <h1 className="text-8xl sm:text-6xl mt-15 font-extrabold tracking-wide text-white uppercase leading-tight">
+            <h1 className="text-8xl ml-3 sm:text-6xl mt-15 font-extrabold tracking-wide text-white uppercase leading-tight">
               JOIN US
             </h1>
 
-            <h2 className="mt-3 text-base sm:text-lg font-bold tracking-wider text-[#E6FF00] uppercase leading-snug max-w-xs">
+            <h2 className="mt-3 text-base ml-3 sm:text-lg font-bold tracking-wider text-[#E6FF00] uppercase leading-snug max-w-xs">
               COMPLAINT MANAGEMENT SYSTEM
             </h2>
             <div
-              className="space-y-3 text-gray-300 mt-8"
+              className="space-y-3 ml-3 text-gray-300 mt-8"
               style={{ font: "18px" }}
             >
               <p>✓ Create Your Account in Seconds</p>
