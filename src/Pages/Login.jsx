@@ -27,15 +27,12 @@ function Login({ onSignUp }) {
             clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
           }}
         >
-          {/* Top Logo */}
-          <h1 className="text-2xl font-extrabold tracking-tight">
-            Core <span className="text-[#E6FF00]">Resolve</span>
-          </h1>
+         
           {/* Center Welcome Copy */}
           <div className="mt-10 py-12 pr-6 ml-5">
             <h1
               className="text-5xl sm:text-6xl font-extrabold 
-            tracking-wide text-white uppercase leading-tight mt-6"
+            tracking-wide text-white uppercase leading-tight mt-3 "
             >
               WELCOME
             </h1>
