@@ -3,8 +3,20 @@ import google3D from "../assets/google-logo.jpg";
 function Login({ onSignUp }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPasword, setshowPasword] = useState("");
-  const [error, setError] = useState(false);
+  const [showPasword, setshowPasword] = useState(false);
+  const [error, setError] = useState({});
+  const handleSignUp = () => {
+    let newErrors = {};
+    if (!email.trim()) {
+      newErrors.email = "Email is required";
+    }
+    if (!password) {
+      newErrors.password = "Password is required";
+    }
+    setError(newErrors);
+    if (Object.keys(newErrors).length === 0) {
+    }
+  };
   return (
     <div className="min-h-screen w-full bg-[#0D0E10] flex items-center justify-center p-0 font-sans">
       <div className="relative w-full min-h-screen bg-white overflow-hidden flex flex-col md:flex-row">
@@ -67,6 +79,9 @@ function Login({ onSignUp }) {
                   placeholder="User Name"
                   className="w-full h-11 pl-4 pr-10 text-sm text-[#111827] placeholder-[#6B7280] bg-white border border-[#D1D5DB] rounded-lg outline-none focus:border-[#090A0C] transition-colors"
                 />
+                {error.email && (
+                  <p className="text-red-500 text-xs mt-1">{error.email}</p>
+                )}
                 <span className="material-symbols-outlined text-[#374151] text-lg absolute right-3 top-1/2 -translate-y-1/2 select-none pointer-events-none">
                   person
                 </span>
@@ -81,6 +96,9 @@ function Login({ onSignUp }) {
                   value={password}
                   className="w-full h-11 pl-4 pr-20 text-sm text-[#111827] placeholder-[#6B7280] bg-white border border-[#D1D5DB] rounded-lg outline-none focus:border-[#090A0C] transition-colors"
                 />
+                {error.password && (
+                  <p className="text-red-500 text-xs mt-1">{error.password}</p>
+                )}
                 <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5 text-[#374151] select-none">
                   <span className="text-[11px] font-bold tracking-wider uppercase text-[#111827]"></span>
                   <button
@@ -113,7 +131,7 @@ function Login({ onSignUp }) {
               </div>
 
               {/* Primary Sign In Button */}
-              <button
+              <button onClick={handleSignUp}
                 type="button"
                 className="w-full h-11 bg-[#0F1012]
                 hover: cursor-pointer  hover:bg-[#1F2126] text-white text-sm font-medium rounded-lg transition-colors"
@@ -124,7 +142,9 @@ function Login({ onSignUp }) {
               {/* Secondary Google Sign In Button */}
               <button
                 type="button"
-                className="w-full h-11 bg-white hover:bg-gray-50 text-[#111827] text-sm font-medium border border-[#9CA3AF] rounded-lg flex items-center justify-center gap-2.5 transition-colors"
+                className="w-full h-11 
+                bg-white hover:bg-gray-50 text-[#111827] 
+                text-sm font-medium border border-[#9CA3AF] rounded-lg flex items-center justify-center gap-2.5 transition-colors"
               >
                 <span className="font-extrabold text-base bg-gradient-to-tr from-[#4285F4] via-[#EA4335] to-[#FBBC05] bg-clip-text text-transparent">
                   <img
@@ -133,8 +153,7 @@ function Login({ onSignUp }) {
                     className="w-5 h-5 object-contain shrink-0"
                   />
                 </span>
-                <span className="hover:cursor-pointer">
-                  Sign In with other</span>
+                <span className="hover:cursor-pointer">Sign In with other</span>
               </button>
             </form>
 
