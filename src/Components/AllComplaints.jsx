@@ -17,9 +17,6 @@ function ComplaintsTable() {
         <table className="w-full text-left border-collapse text-xs">
           <thead>
             <tr className="border-b border-[#E5E7EB] text-[#6B7280] uppercase tracking-wider">
-              <th className="py-3 px-3 w-10">
-                <input type="checkbox" className="rounded border-[#D1D5DB]" />
-              </th>
               <th className="py-3 px-3 font-bold text-black">Complaint</th>
               <th className="py-3 px-3 font-bold text-black">Manage</th>
               <th className="py-3 px-3 font-bold text-black">Status</th>
