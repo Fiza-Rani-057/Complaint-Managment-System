@@ -153,7 +153,7 @@ function Login({ onSignUp }) {
                     className="w-5 h-5 object-contain shrink-0"
                   />
                 </span>
-                <span className="hover:cursor-pointer">Sign In with other</span>
+                <span className="hover:cursor-pointer">Sign In with Google</span>
               </button>
             </form>
 
