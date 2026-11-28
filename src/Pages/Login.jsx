@@ -45,15 +45,15 @@ function Login({ onSignUp }) {
             >
               COMPLAINT MANAGEMENT SYSTEM
             </h2>
-          </div>
-          <div
-            className="space-y-3 text-gray-300 ml-5 mb-25"
-            style={{ font: "18px" }}
-          >
-            <p>✓ Submit Complaints Easily</p>
-            <p>✓ Track Complaint Status</p>
-            <p>✓ Quick & Transparent Resolution</p>
-            <p>✓ Manage Complaints Efficiently</p>
+            <div
+              className="space-y-3 text-gray-300  mt-6"
+              style={{ font: "18px" }}
+            >
+              <p>✓ Submit Complaints Easily</p>
+              <p>✓ Track Complaint Status</p>
+              <p>✓ Quick & Transparent Resolution</p>
+              <p>✓ Manage Complaints Efficiently</p>
+            </div>
           </div>
         </div>
         {/* Right Side Login Form */}
@@ -131,7 +131,8 @@ function Login({ onSignUp }) {
               </div>
 
               {/* Primary Sign In Button */}
-              <button onClick={handleSignUp}
+              <button
+                onClick={handleSignUp}
                 type="button"
                 className="w-full h-11 bg-[#0F1012]
                 hover: cursor-pointer  hover:bg-[#1F2126] text-white text-sm font-medium rounded-lg transition-colors"

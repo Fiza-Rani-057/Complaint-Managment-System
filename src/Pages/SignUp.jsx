@@ -45,17 +45,15 @@ function SignUp({ onSignin }) {
             <h2 className="mt-3 text-base sm:text-lg font-bold tracking-wider text-[#E6FF00] uppercase leading-snug max-w-xs">
               COMPLAINT MANAGEMENT SYSTEM
             </h2>
-          </div>
-
-          <div
-            className="space-y-3 text-gray-300 mb-28 ml-5
-          "
-            style={{ font: "18px" }}
-          >
-            <p>✓ Create Your Account in Seconds</p>
-            <p>✓ Submit Complaints Easily</p>
-            <p>✓ Track Real-Time Status Updates</p>
-            <p>✓ Fast &amp; Transparent Resolution</p>
+            <div
+              className="space-y-3 text-gray-300 mt-8"
+              style={{ font: "18px" }}
+            >
+              <p>✓ Create Your Account in Seconds</p>
+              <p>✓ Submit Complaints Easily</p>
+              <p>✓ Track Real-Time Status Updates</p>
+              <p>✓ Fast &amp; Transparent Resolution</p>
+            </div>
           </div>
         </div>
 
