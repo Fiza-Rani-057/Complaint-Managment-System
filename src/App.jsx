@@ -20,12 +20,14 @@
 
 // import Sidebar from "./Components/adminSidebar";
 // import StatsCards from "./Components/adminStats";
-import Header from "./Components/adminHeder";
+// import Header from "./Components/adminHeder";
+import ComplaintsTable from "./Components/AllComplaints";
 function App(){
   return(
 //  <Sidebar/>
   // <StatsCards/>
-  <Header/>
+  // <Header/>
+  <ComplaintsTable/>
   
   )
    
