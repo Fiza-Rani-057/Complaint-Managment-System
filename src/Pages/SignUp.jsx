@@ -18,7 +18,6 @@ function SignUp({ onSignin }) {
     if (!name.trim()) {
       newErrors.name = "Name is required";
     }
-
     if (!email.trim()) {
       newErrors.email = "Email is required";
     }
