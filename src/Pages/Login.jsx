@@ -1,3 +1,4 @@
+import supabase from "./supabase";
 import { useState } from "react";
 import google3D from "../assets/google-logo.jpg";
 function Login({ onSignUp }) {
@@ -5,16 +6,53 @@ function Login({ onSignUp }) {
   const [password, setPassword] = useState("");
   const [showPasword, setshowPasword] = useState(false);
   const [error, setError] = useState({});
-  const handleSignUp = () => {
+  const handleSignUp = async (e) => {
+    e.preventDefault();
+
     let newErrors = {};
+
     if (!email.trim()) {
       newErrors.email = "Email is required";
     }
+
     if (!password) {
       newErrors.password = "Password is required";
     }
+
     setError(newErrors);
-    if (Object.keys(newErrors).length === 0) {
+
+    if (Object.keys(newErrors).length > 0) {
+      return;
+    }
+
+    const { data, error: loginError } = await supabase.auth.signInWithPassword({
+      email: email.trim(),
+      password: password,
+    });
+
+    if (loginError) {
+      setError({ general: loginError.message });
+      return;
+    }
+
+    const { data: profile, error: profileError } = await supabase
+      .from("profile")
+      .select("role")
+      .eq("id", data.user.id)
+      .maybeSingle();
+
+    if (profileError) {
+      setError({ general: profileError.message });
+      return;
+    }
+    if (!profile) {
+      setError({ general: "Profile not found. Please contact admin." });
+      return;
+    }
+    if (profile.role === "admin") {
+      console.log("Admin Login");
+    } else {
+      console.log("Student Login");
     }
   };
   return (
@@ -27,7 +65,6 @@ function Login({ onSignUp }) {
             clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
           }}
         >
-         
           {/* Center Welcome Copy */}
           <div className="mt-10 py-12 pr-6 ml-5">
             <h1
@@ -128,6 +165,9 @@ function Login({ onSignUp }) {
                   Forgot Password?
                 </button>
               </div>
+              {error.general && (
+                <p className="text-red-500 text-xs">{error.general}</p>
+              )}
 
               {/* Primary Sign In Button */}
               <button
@@ -153,7 +193,9 @@ function Login({ onSignUp }) {
                     className="w-5 h-5 object-contain shrink-0"
                   />
                 </span>
-                <span className="hover:cursor-pointer">Sign In with Google</span>
+                <span className="hover:cursor-pointer">
+                  Sign In with Google
+                </span>
               </button>
             </form>
 
