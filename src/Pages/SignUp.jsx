@@ -178,7 +178,8 @@ function SignUp({ onSignin }) {
                 </label>
               </div>
               {success && (
-                <div className="flex items-center gap-3 p-3 rounded-lg bg-green-100 text-green-700 border border-green-300">
+                <div className="flex items-center gap-3 p-3 
+                rounded-lg text-green-800 ">
                   <i className="fa-solid fa-circle-check text-lg"></i>
                   <p className="text-sm font-medium">
                     Account Created Sucessfully
