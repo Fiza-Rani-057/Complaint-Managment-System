@@ -203,7 +203,7 @@ function SignUp({ onSignin }) {
               {/* Google Button */}
               <button
                 type="button"
-                className="w-full h-11 bg-white hover:bg-gray-50 text-[#111827] text-sm font-medium border border-[#9CA3AF] rounded-lg flex items-center justify-center gap-2.5 transition-colors"
+                className="w-full h-11 hover:cursor-pointer bg-white hover:bg-gray-50 text-[#111827] text-sm font-medium border border-[#9CA3AF] rounded-lg flex items-center justify-center gap-2.5 transition-colors"
               >
                 <img
                   src={google3D}
