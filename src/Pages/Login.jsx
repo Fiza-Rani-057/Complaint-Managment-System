@@ -8,6 +8,7 @@ function Login({ onSignUp }) {
   const [showPasword, setshowPasword] = useState(false);
   const [error, setError] = useState({});
   const [isAdmin, setAdmin] = useState(false);
+  const [success, setSuccess] = useState("");
   const handleSignUp = async (e) => {
     e.preventDefault();
 
@@ -52,15 +53,17 @@ function Login({ onSignUp }) {
       return;
     }
     if (profile.role === "admin") {
-      setAdmin(true);
-    }
-    else {
-      console.log("Student Login");
+      setSuccess("Admin login successful!");
+      setTimeout(() => {
+        setAdmin(true);
+      }, 1000);
+    } else {
+      setSuccess("Student login successful!");
     }
   };
   if (isAdmin) {
-  return <AdminDashboard/>;
-}
+    return <AdminDashboard />;
+  }
   return (
     <div className="min-h-screen w-full bg-[#0D0E10] flex items-center justify-center p-0 font-sans">
       <div className="relative w-full min-h-screen bg-white overflow-hidden flex flex-col md:flex-row">
@@ -173,6 +176,9 @@ function Login({ onSignUp }) {
               </div>
               {error.general && (
                 <p className="text-red-500 text-xs">{error.general}</p>
+              )}
+              {success && (
+                <p className="text-green-600 text-sm font-medium">{success}</p>
               )}
 
               {/* Primary Sign In Button */}
