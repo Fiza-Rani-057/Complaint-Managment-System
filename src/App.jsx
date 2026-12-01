@@ -24,7 +24,7 @@
 // import RecentActivityTable from "./Components/Complaint";
 // import StudentDashboard from "./Pages/StudentDashbord";
 // import SubmitComplaintForm from "./Components/SubmitForm";
-import MyComplaintsTable from "./MyComplaints";
+// import MyComplaintsTable from "./Components/MyComplaints";
  
 
  function App(){
@@ -35,7 +35,7 @@ import MyComplaintsTable from "./MyComplaints";
     {/* <StudentStatsCards/> */}
     {/* <RecentActivityTable/> */}
     {/* <StudentDashboard/> */}
-    <MyComplaintsTable/>
+    {/* <MyComplaintsTable/> */}
     {/* <SubmitComplaintForm/> */}
     </>
   )
