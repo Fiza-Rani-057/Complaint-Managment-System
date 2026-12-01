@@ -22,7 +22,9 @@
 // import StudentHeader from "./Components/StudentHeader";
 // import StudentStatsCards from "./Components/StudentStats";
 // import RecentActivityTable from "./Components/Complaint";
-import StudentDashboard from "./Pages/StudentDashbord";
+// import StudentDashboard from "./Pages/StudentDashbord";
+import SubmitComplaintForm from "./Components/SubmitForm";
+ 
 
  function App(){
   return(
@@ -31,7 +33,8 @@ import StudentDashboard from "./Pages/StudentDashbord";
     {/* <StudentHeader/> */}
     {/* <StudentStatsCards/> */}
     {/* <RecentActivityTable/> */}
-    <StudentDashboard/>
+    {/* <StudentDashboard/> */}
+    <SubmitComplaintForm/>
     </>
   )
  }
