@@ -1,7 +1,7 @@
 function StatsCards() {
   return (
-    <section className="space-y-4">
-      <h1 className="text-2xl font-bold text-[#111827] tracking-tight">
+    <section className="space-y-4 p-2">
+      <h1 className="text-2xl font-bold text-[#111827] tracking-tight p-2">
         All Complaints
       </h1>
 
