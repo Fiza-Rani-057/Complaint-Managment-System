@@ -2,7 +2,7 @@ function StatsCards() {
   return (
     <section className="space-y-4 p-2">
       <h1 className="text-2xl font-bold text-[#111827] tracking-tight p-2">
-        All Complaints
+      Welcome  Admin
       </h1>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
