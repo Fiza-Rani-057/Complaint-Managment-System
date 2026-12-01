@@ -1,5 +1,3 @@
-import React from 'react';
-
 const StudentSidebar = () => {
   return (
     <aside className="w-64 min-h-screen bg-[#090A0C] text-[#D1D5DB] flex flex-col justify-between p-5 shrink-0 border-r border-[#1F2229] select-none">

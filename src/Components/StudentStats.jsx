@@ -1,5 +1,3 @@
-import React from 'react';
-
 const StudentStatsCards = () => {
   return (
     <section className="w-full">
@@ -10,7 +8,6 @@ const StudentStatsCards = () => {
         {/* Card 1: Total Complaints */}
         <div className="bg-white rounded-2xl p-6 
         shadow-[0_4px_20px_rgba(0,0,0,0.03)]  shadow-md border border-gray-100/100">
-          {/* Neon Lime Icon Box */}
           <div className="w-12 h-12 rounded-xl bg-[#E6FF2B] flex items-center justify-center mb-5 text-gray-900">
             <svg
               className="w-5 h-5"
@@ -32,7 +29,6 @@ const StudentStatsCards = () => {
 
         {/* Card 2: Pending */}
         <div className="bg-white shadow-md rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100/80">
-          {/* Neon Lime Icon Box */}
           <div className="w-12 h-12 rounded-xl bg-[#E6FF2B] flex items-center justify-center mb-5 text-gray-900">
             <svg
               className="w-5 h-5"
@@ -55,7 +51,6 @@ const StudentStatsCards = () => {
 
         {/* Card 3: In Progress */}
         <div className="bg-white rounded-2xl  shadow-md p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100/80">
-          {/* Neon Lime Icon Box */}
           <div className="w-12 h-12 rounded-xl bg-[#E6FF2B] flex items-center justify-center mb-5 text-gray-900">
             <svg
               className="w-5 h-5"
