@@ -59,7 +59,7 @@ function Login({ onSignUp }) {
     }
   };
   if (isAdmin) {
-  return <AdminDashboard />;
+  return <AdminDashboard/>;
 }
   return (
     <div className="min-h-screen w-full bg-[#0D0E10] flex items-center justify-center p-0 font-sans">
