@@ -121,7 +121,7 @@ function Login({ onSignUp }) {
                   type="text"
                   onChange={(e) => setEmail(e.target.value)}
                   value={email}
-                  placeholder="User Name"
+                  placeholder="Email"
                   className="w-full h-11 pl-4 pr-10 text-sm text-[#111827] placeholder-[#6B7280] bg-white border border-[#D1D5DB] rounded-lg outline-none focus:border-[#090A0C] transition-colors"
                 />
                 {error.email && (
