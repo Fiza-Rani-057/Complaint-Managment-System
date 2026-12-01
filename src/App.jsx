@@ -20,14 +20,16 @@
 
 // import StudentSidebar from "./Components/StudentSidebar";
 // import StudentHeader from "./Components/StudentHeader";
-import StudentStatsCards from "./Components/StudentStats";
+// import StudentStatsCards from "./Components/StudentStats";
+import RecentActivityTable from "./Components/Complaint";
 
  function App(){
   return(
     <>
     {/* <StudentSidebar/> */}
     {/* <StudentHeader/> */}
-    <StudentStatsCards/>
+    {/* <StudentStatsCards/> */}
+    <RecentActivityTable/>
     </>
   )
  }
