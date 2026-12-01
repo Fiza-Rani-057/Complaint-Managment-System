@@ -2,33 +2,20 @@ import React from 'react';
 
 const StudentSidebar = () => {
   return (
-    <aside className="w-64 h-screen bg-[#181A17] text-gray-300 flex flex-col justify-between px-4 py-6 select-none">
-      {/* Top Section: Logo & Main Navigation */}
+    <aside className="w-64 min-h-screen bg-[#090A0C] text-[#D1D5DB] flex flex-col justify-between p-5 shrink-0 border-r border-[#1F2229] select-none">
       <div>
-        {/* Brand Logo (Yellow 'H' Icon) */}
-        <div className="flex items-center justify-center mb-10 pt-2">
-          <div className="flex items-center gap-1">
-            {/* Left small vertical bar */}
-            <span className="w-1.5 h-5 bg-[#E6FF2B] rounded-full"></span>
-            {/* Main H shape */}
-            <div className="flex items-center">
-              <span className="w-2.5 h-9 bg-[#E6FF2B] rounded-sm"></span>
-              <span className="w-3 h-2.5 bg-[#E6FF2B]"></span>
-              <span className="w-2.5 h-9 bg-[#E6FF2B] rounded-sm"></span>
-            </div>
-            {/* Right small vertical bar */}
-            <span className="w-1.5 h-5 bg-[#E6FF2B] rounded-full"></span>
-          </div>
+        <div className="flex items-center gap-2.5 px-2 py-2 mb-7">
+          <h1 className="text-2xl font-extrabold tracking-tight text-white">
+            Core <span className="text-[#E6FF00]">Resolve</span>
+          </h1>
         </div>
 
-        {/* Navigation Links */}
         <nav className="space-y-2">
-          {/* Active Item: Dashboard */}
           <a
             href="#dashboard"
-            className="flex items-center gap-3.5 px-4 py-3 rounded-xl bg-[#2E331D] text-[#E6FF2B] font-medium text-sm transition-colors"
+            className="flex items-center 
+            gap-3.5 px-4 py-3 rounded-xl text-black  border border-[#3E4514]  bg-[#E6FF00] font-medium text-sm transition-colors"
           >
-            {/* 4-Square Grid Icon */}
             <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
               <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" />
               <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" />
@@ -41,9 +28,9 @@ const StudentSidebar = () => {
           {/* Menu Item: My Complaints */}
           <a
             href="#my-complaints"
-            className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white font-normal text-sm transition-colors"
+            className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-[#D1D5DB] hover:bg-white/5 hover:text-white font-normal text-sm transition-colors"
           >
-            {/* Document / List Icon */}
+            {/* Document / Report Icon */}
             <svg
               className="w-5 h-5 text-gray-400"
               fill="none"
@@ -63,7 +50,7 @@ const StudentSidebar = () => {
           {/* Menu Item: Submit Complaint */}
           <a
             href="#submit-complaint"
-            className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white font-normal text-sm transition-colors"
+            className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-[#D1D5DB] hover:bg-white/5 hover:text-white font-normal text-sm transition-colors"
           >
             {/* Edit / Compose Icon */}
             <svg
@@ -84,33 +71,35 @@ const StudentSidebar = () => {
         </nav>
       </div>
 
-      {/* Bottom Section: Profile & Logout */}
-      <div className="space-y-2 pb-2">
+      {/* Bottom Section: User Profile & Logout */}
+      <div className="space-y-2 pt-4">
         {/* User Profile */}
         <a
           href="#profile"
-          className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white font-normal text-sm transition-colors"
+          className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-[#D1D5DB] hover:bg-white/5 hover:text-white font-normal text-sm transition-colors"
         >
-          <svg
-            className="w-5 h-5 text-gray-400"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-            />
-          </svg>
+          <span className="w-6 h-6 rounded-full border border-gray-500 flex items-center justify-center shrink-0">
+            <svg
+              className="w-3.5 h-3.5 text-gray-400"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+              />
+            </svg>
+          </span>
           <span>User Profile</span>
         </a>
 
         {/* Logout */}
         <a
           href="#logout"
-          className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white font-normal text-sm transition-colors"
+          className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-[#D1D5DB] hover:bg-white/5 hover:text-white font-normal text-sm transition-colors"
         >
           <svg
             className="w-5 h-5 text-gray-400"
