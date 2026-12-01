@@ -19,11 +19,13 @@
 // export default App;
 
 import StudentSidebar from "./Components/StudentSidebar";
+import StudentHeader from "./Components/StudentHeader";
 
  function App(){
   return(
     <>
-    <StudentSidebar/>
+    {/* <StudentSidebar/> */}
+    <StudentHeader/>
     </>
   )
  }

@@ -2,10 +2,9 @@ import React from 'react';
 
 const StudentHeader = () => {
   return (
-    <header className="w-full h-20 bg-white border-b border-gray-100 px-8 flex items-center justify-between">
-      {/* Left Side: Search Input Bar */}
+    <header className="w-full h-20 bg-white border-b 
+     shadow-md border-gray-100 px-8 flex items-center justify-between">
       <div className="relative w-80">
-        {/* Search Icon */}
         <span className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-gray-400">
           <svg
             className="w-4 h-4"
@@ -22,14 +21,16 @@ const StudentHeader = () => {
           </svg>
         </span>
 
-        {/* Input Field */}
         <input
           type="text"
           placeholder="Search"
-          className="w-full pl-10 pr-9 py-2 text-sm text-gray-700 bg-white border border-gray-200 rounded-xl placeholder-gray-400 focus:outline-none focus:border-gray-300"
+          className="w-full
+           pl-10 pr-9 py-2 text-sm shadow-xs
+            text-gray-700 bg-white border border-gray-500 
+            rounded-xl placeholder-gray-400 focus:outline-none 
+            focus:border-gray-300"
         />
 
-        {/* Right Chevron Down Icon */}
         <span className="absolute inset-y-0 right-3.5 flex items-center pointer-events-none text-gray-400">
           <svg
             className="w-4 h-4"
