@@ -1,7 +1,7 @@
 const StudentStatsCards = () => {
   return (
-    <section className="w-full">
-      <h1 className="text-2xl text-gray-900 mb-6 text-4xl font-bold">
+    <section className="w-full p-2">
+      <h1 className="text-2xl text-gray-900 mb-6 text-4xl font-bold p-3">
         Welcome Back <span className="font-semibold"></span>
       </h1>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

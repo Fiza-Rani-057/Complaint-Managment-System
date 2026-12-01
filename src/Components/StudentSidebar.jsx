@@ -1,6 +1,6 @@
 const StudentSidebar = () => {
   return (
-    <aside className="w-64 min-h-screen bg-[#090A0C] text-[#D1D5DB] flex flex-col justify-between p-5 shrink-0 border-r border-[#1F2229] select-none">
+    <aside className="w-64 min-h-screen  bg-[#090A0C] text-[#D1D5DB] flex flex-col justify-between p-5 shrink-0 border-r border-[#1F2229] select-none">
       <div>
         <div className="flex items-center gap-2.5 px-2 py-2 mb-7">
           <h1 className="text-2xl font-extrabold tracking-tight text-white">

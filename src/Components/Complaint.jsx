@@ -6,13 +6,6 @@ const RecentActivityTable = () => {
       <div className="flex items-center justify-between px-6 py-5 ">
         <h2 className=" text-gray-900 font-bold text-3xl
         ">Recent Activity</h2>
-
-        <button
-          type="button"
-          className="bg-[#E6FF2B] hover:bg-[#d8f21d] text-gray-900 font-medium text-sm px-5 py-2.5 rounded-xl transition-colors"
-        >
-          Submit New Complaint
-        </button>
       </div>
 
       {/* Table Wrapper */}
