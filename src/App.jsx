@@ -18,14 +18,16 @@
 
 // export default App;
 
-import StudentSidebar from "./Components/StudentSidebar";
-import StudentHeader from "./Components/StudentHeader";
+// import StudentSidebar from "./Components/StudentSidebar";
+// import StudentHeader from "./Components/StudentHeader";
+import StudentStatsCards from "./Components/StudentStats";
 
  function App(){
   return(
     <>
     {/* <StudentSidebar/> */}
-    <StudentHeader/>
+    {/* <StudentHeader/> */}
+    <StudentStatsCards/>
     </>
   )
  }

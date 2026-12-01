@@ -1,17 +1,15 @@
 import React from 'react';
 
-const StatsCards = () => {
+const StudentStatsCards = () => {
   return (
     <section className="w-full">
-      {/* Welcome Heading */}
       <h1 className="text-2xl text-gray-900 font-normal mb-6">
-        Welcome back, <span className="font-semibold">Ayesha Khan!</span>
+        Welcome back <span className="font-semibold"></span>
       </h1>
-
-      {/* 4 Stats Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* Card 1: Total Complaints */}
-        <div className="bg-white rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100/80">
+        <div className="bg-white rounded-2xl p-6 
+        shadow-[0_4px_20px_rgba(0,0,0,0.03)] shadow-md border border-gray-100/80">
           {/* Neon Lime Icon Box */}
           <div className="w-12 h-12 rounded-xl bg-[#E6FF2B] flex items-center justify-center mb-5 text-gray-900">
             <svg
@@ -33,7 +31,7 @@ const StatsCards = () => {
         </div>
 
         {/* Card 2: Pending */}
-        <div className="bg-white rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100/80">
+        <div className="bg-white shadow-md rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100/80">
           {/* Neon Lime Icon Box */}
           <div className="w-12 h-12 rounded-xl bg-[#E6FF2B] flex items-center justify-center mb-5 text-gray-900">
             <svg
@@ -55,7 +53,7 @@ const StatsCards = () => {
         </div>
 
         {/* Card 3: In Progress */}
-        <div className="bg-white rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100/80">
+        <div className="bg-white rounded-2xl  shadow-md p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100/80">
           {/* Neon Lime Icon Box */}
           <div className="w-12 h-12 rounded-xl bg-[#E6FF2B] flex items-center justify-center mb-5 text-gray-900">
             <svg
@@ -78,7 +76,7 @@ const StatsCards = () => {
         </div>
 
         {/* Card 4: Resolved */}
-        <div className="bg-white rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100/80">
+        <div className="bg-white rounded-2xl shadow-md p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100/80">
           {/* Neon Lime Icon Box */}
           <div className="w-12 h-12 rounded-xl bg-[#E6FF2B] flex items-center justify-center mb-5 text-gray-900">
             <svg
@@ -103,4 +101,4 @@ const StatsCards = () => {
   );
 };
 
-export default StatsCards;
+export default StudentStatsCards;
