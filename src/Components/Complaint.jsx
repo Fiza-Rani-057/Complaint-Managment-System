@@ -1,5 +1,3 @@
-
-
 const RecentActivityTable = () => {
   return (
     <div className="w-full bg-white rounded-2xl border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] overflow-hidden">
