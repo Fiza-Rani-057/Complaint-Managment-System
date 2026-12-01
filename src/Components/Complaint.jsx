@@ -5,7 +5,7 @@ const RecentActivityTable = () => {
     <div className="w-full bg-white rounded-2xl border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] overflow-hidden">
       <div className="flex items-center justify-between px-6 py-5 ">
         <h2 className=" text-gray-900 font-bold text-3xl
-        ">Recent Activity</h2>
+        ">Recent Complaints</h2>
       </div>
 
       {/* Table Wrapper */}
