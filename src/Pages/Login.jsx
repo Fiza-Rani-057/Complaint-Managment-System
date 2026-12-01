@@ -1,6 +1,7 @@
 import supabase from "./supabase";
 import AdminDashboard from "./Admin.Dashboard";
 import { useState } from "react";
+import StudentDashboard from "./StudentDashbord";
 import google3D from "../assets/google-logo.jpg";
 function Login({ onSignUp }) {
   const [email, setEmail] = useState("");
@@ -8,6 +9,7 @@ function Login({ onSignUp }) {
   const [showPasword, setshowPasword] = useState(false);
   const [error, setError] = useState({});
   const [isAdmin, setAdmin] = useState(false);
+  const [isStudent, setStudent] = useState("");
   const [success, setSuccess] = useState("");
   const handleSignUp = async (e) => {
     e.preventDefault();
@@ -57,12 +59,18 @@ function Login({ onSignUp }) {
       setTimeout(() => {
         setAdmin(true);
       }, 1000);
-    } else {
+    } else if (profile.role === "student") {
       setSuccess("Student login successful!");
+      setTimeout(() => {
+        setStudent(true);
+      }, 1000);
     }
   };
   if (isAdmin) {
     return <AdminDashboard />;
+  }
+  if (isStudent) {
+    return <StudentDashboard />;
   }
   return (
     <div className="min-h-screen w-full bg-[#0D0E10] flex items-center justify-center p-0 font-sans">
