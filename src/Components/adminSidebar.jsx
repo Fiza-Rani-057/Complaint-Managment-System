@@ -14,7 +14,10 @@ function Sidebar() {
         <nav className="space-y-1.5 text-sm">
           <a
             href="#dashboard"
-            className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-[#090A0C] hover:bg-[#16181D] hover:text-white transition-colors"
+            className="flex items-center gap-3 px-3.5 py-2.5 
+               border border-[#3E4514]  bg-[#E6FF00]
+                rounded-lg bg-[#090A0C] hover:bg-[#16181D] text-black
+                 hover:text-white transition-colors"
           >
             <i
               className="fa-solid fa-gauge text-xs w-4 text-center"
@@ -26,7 +29,7 @@ function Sidebar() {
           <a
             href="#complaints"
             className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg
-             bg-[#E6FF00] text-[#090A0C] font-medium border border-[#3E4514]"
+            text-white font-medium "
           >
             <i
               className="fa-solid fa-clipboard-list text-xs w-4 text-center"
@@ -37,24 +40,13 @@ function Sidebar() {
 
           <a
             href="#users"
-            className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-[#090A0C] hover:bg-[#16181D] hover:text-white transition-colors"
+            className="flex items-center text-white gap-3 px-3.5 py-2.5 rounded-lg bg-[#090A0C] hover:bg-[#16181D] hover:text-white transition-colors"
           >
             <i
               className="fa-solid fa-users text-xs w-4 text-center"
               aria-hidden="true"
             />
             <span>Users</span>
-          </a>
-
-          <a
-            href="#settings"
-            className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-[#090A0C] hover:bg-[#16181D] hover:text-white transition-colors"
-          >
-            <i
-              className="fa-solid fa-gear text-xs w-4 text-center"
-              aria-hidden="true"
-            />
-            <span>Settings</span>
           </a>
         </nav>
       </div>
