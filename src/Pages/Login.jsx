@@ -1,4 +1,5 @@
 import supabase from "./supabase";
+import AdminDashboard from "./Admin.Dashboard";
 import { useState } from "react";
 import google3D from "../assets/google-logo.jpg";
 function Login({ onSignUp }) {
@@ -6,6 +7,7 @@ function Login({ onSignUp }) {
   const [password, setPassword] = useState("");
   const [showPasword, setshowPasword] = useState(false);
   const [error, setError] = useState({});
+  const [isAdmin, setAdmin] = useState(false);
   const handleSignUp = async (e) => {
     e.preventDefault();
 
@@ -36,7 +38,7 @@ function Login({ onSignUp }) {
     }
 
     const { data: profile, error: profileError } = await supabase
-      .from("profile")
+      .from("profiles")
       .select("role")
       .eq("id", data.user.id)
       .maybeSingle();
@@ -50,11 +52,15 @@ function Login({ onSignUp }) {
       return;
     }
     if (profile.role === "admin") {
-      console.log("Admin Login");
-    } else {
+      setAdmin(true);
+    }
+    else {
       console.log("Student Login");
     }
   };
+  if (isAdmin) {
+  return <AdminDashboard />;
+}
   return (
     <div className="min-h-screen w-full bg-[#0D0E10] flex items-center justify-center p-0 font-sans">
       <div className="relative w-full min-h-screen bg-white overflow-hidden flex flex-col md:flex-row">
@@ -105,7 +111,7 @@ function Login({ onSignUp }) {
               Login to your dashboard
             </p>
 
-            <form className="space-y-4">
+            <form className="space-y-4" onSubmit={handleSignUp}>
               {/* User Name / Email Input */}
               <div className="relative">
                 <input
@@ -171,8 +177,8 @@ function Login({ onSignUp }) {
 
               {/* Primary Sign In Button */}
               <button
-                onClick={handleSignUp}
                 type="button"
+                onClick={handleSignUp}
                 className="w-full h-11 bg-[#0F1012]
                 hover: cursor-pointer  hover:bg-[#1F2126] text-white text-sm font-medium rounded-lg transition-colors"
               >
