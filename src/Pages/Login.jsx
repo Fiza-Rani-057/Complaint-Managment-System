@@ -1,4 +1,5 @@
 import supabase from "./supabase";
+import { useNavigate } from "react-router-dom";
 import AdminDashboard from "./Admin.Dashboard";
 import { useState } from "react";
 import StudentDashboard from "./StudentDashbord";
@@ -11,6 +12,7 @@ function Login({ onSignUp }) {
   const [isAdmin, setAdmin] = useState(false);
   const [isStudent, setStudent] = useState("");
   const [success, setSuccess] = useState("");
+  const navigate = useNavigate();
   const handleSignUp = async (e) => {
     e.preventDefault();
 
@@ -55,15 +57,9 @@ function Login({ onSignUp }) {
       return;
     }
     if (profile.role === "admin") {
-      setSuccess("Admin login successful!");
-      setTimeout(() => {
-        setAdmin(true);
-      }, 1000);
+      navigate("/admin");
     } else if (profile.role === "student") {
-      setSuccess("Student login successful!");
-      setTimeout(() => {
-        setStudent(true);
-      }, 1000);
+      navigate("/student");
     }
   };
   if (isAdmin) {

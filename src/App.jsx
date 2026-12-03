@@ -1,22 +1,40 @@
-import { useState } from "react";
+
+import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import Login from "./Pages/Login";
 import SignUp from "./Pages/SignUp";
-
-function App() {
-  const [signUp, setSignUp] = useState(false);
+import AdminDashboard from "./Pages/Admin.Dashboard";
+import StudentDashboard from "./Pages/StudentDashbord";
+function AppRoutes() {
+  const navigate = useNavigate();
 
   return (
-    <>
-      {signUp ? (
-        <SignUp onSignin={() => setSignUp(false)} />
-      ) : (
-        <Login onSignUp={() => setSignUp(true)} />
-      )}
-    </>
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <Login onSignUp={() => navigate("/Signup")} />
+        }
+      />
+      <Route
+        path="/signup"
+        element={
+          <SignUp onSignin={() => navigate("/")} />
+        }
+      />
+      <Route path="/admin" element={<AdminDashboard />} />
+      <Route path="/student" element={<StudentDashboard />} />
+    </Routes>
   );
 }
-
+function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  );
+}
 export default App;
+
 
 // import StudentSidebar from "./Components/StudentSidebar";
 // import StudentHeader from "./Components/StudentHeader";
