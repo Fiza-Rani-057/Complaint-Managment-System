@@ -132,8 +132,7 @@ const StudentSidebar = () => {
             {user && (
               <div>
                 <h3>{user?.user_metadata?.full_name || "Student"}</h3>
-
-                <p>{user?.email}</p>
+                   <p>{user?.email}</p>
               </div>
             )}
           </span>
