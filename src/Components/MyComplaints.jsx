@@ -6,7 +6,7 @@ const MyComplaintsTable = () => {
   const [loading, setLoading] = useState(true);
   const [selectedComplaint, setSelectedComplaint] = useState(null);
   const [editingComplaint, setEditingComplaint] = useState(null);
-
+  const [deleteComplaint, setDeleteComplaint] = useState(null);
   const [editForm, setEditForm] = useState({
     title: "",
     category: "",
@@ -67,10 +67,30 @@ const MyComplaintsTable = () => {
       );
 
       setEditingComplaint(null);
-    alert("Updated Sucessfully");
+      alert("Updated Sucessfully");
     }
 
     setSaving(false);
+  }
+  async function handleDelete() {
+    const { data, error } = await supabase
+      .from("complaints")
+      .delete()
+      .eq("id", deleteComplaint.id)
+      .select();
+
+    if (error) {
+      alert(error.message);
+    } else if (!data || data.length === 0) {
+      alert("Complaint delete nahi hui. Check DELETE RLS policy.");
+    } else {
+      setComplaints((prev) =>
+        prev.filter((item) => item.id !== deleteComplaint.id),
+      );
+
+      setDeleteComplaint(null);
+      alert("Complaint deleted successfully!");
+    }
   }
 
   return (
@@ -159,7 +179,10 @@ const MyComplaintsTable = () => {
                           Edit
                         </button>
 
-                        <button className="text-red-600 hover:underline">
+                        <button
+                          className="text-red-600 hover:underline"
+                          onClick={() => setDeleteComplaint(item)}
+                        >
                           Delete
                         </button>
                       </div>
@@ -333,6 +356,37 @@ const MyComplaintsTable = () => {
               {saving ? "Updating..." : "Save Changes"}
             </button>
           </form>
+        </div>
+      )}
+      {/* Delete Confirmation Modal */}
+      {deleteComplaint && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl p-6 w-full max-w-md">
+            <h2 className="text-xl font-bold text-gray-900 mb-3">
+              Delete Complaint?
+            </h2>
+
+            <p className="text-gray-600 mb-6">
+              Are you sure you want to delete this complaint? This action cannot
+              be undone.
+            </p>
+
+            <div className="flex justify-end gap-3">
+              <button
+                onClick={() => setDeleteComplaint(null)}
+                className="px-5 py-2 rounded-xl border border-gray-300 text-gray-700"
+              >
+                Cancel
+              </button>
+
+              <button
+                onClick={handleDelete}
+                className="px-5 py-2 rounded-xl bg-red-600 text-white font-semibold"
+              >
+                Confirm Delete
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </>
