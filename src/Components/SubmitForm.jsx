@@ -1,15 +1,36 @@
+import supabase from "../Pages/supabase.js";
+import { useState } from "react";
 const SubmitComplaintForm = () => {
+  const [title, setTitle] = useState("");
+  const [category, setCategory] = useState("");
+  const [priority, setPriority] = useState("");
+  const [description, setDescription] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setMessage("")
+    if(!title.trim() || !category.trim() ||!description.trim()){
+      setMessage("Pleas3 fill all th erequired feilds");
+      return;
+    }
+    setLoading(true);
+  }
   return (
-    <div className="w-full max-w-3xl mt-5 mx-auto bg-white
+    <div
+      className="w-full max-w-3xl mt-5 mx-auto bg-white
     border border-gray-200 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.03)]
-   shadow-md p-6 sm:p-8">
+   shadow-md p-6 sm:p-8"
+    >
       {/* Form Header */}
       <div className="mb-6">
         <h2 className="text-2xl  text-gray-900 font-bold">
           Submit a New Complaint
         </h2>
         <p className="text-sm text-gray-500 mt-1">
-          Fill out the details below so our team can review and resolve your issue.
+          Fill out the details below so our team can review and resolve your
+          issue.
         </p>
       </div>
 
