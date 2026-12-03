@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 const StudentSidebar = () => {
-  const [user, setUser] = useState("");
+  const [user, setUser] = useState(null);
   const navigate = useNavigate();
   useEffect(() => {
     async function getUser() {
