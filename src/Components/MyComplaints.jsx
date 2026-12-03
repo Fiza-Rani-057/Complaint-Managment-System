@@ -5,6 +5,7 @@ import supabase from "../Pages/supabase";
 const MyComplaintsTable = () => {
   const [complaints, setComplaints] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selectedComplaint, setSelectedComplaint] = useState(null);
 
   useEffect(() => {
     fetchComplaints();
@@ -13,11 +14,9 @@ const MyComplaintsTable = () => {
   async function fetchComplaints() {
     setLoading(true);
 
-    const { data: userData, error: authError } =
-      await supabase.auth.getUser();
+    const { data: userData } = await supabase.auth.getUser();
 
-    if (authError || !userData?.user) {
-      console.log("User error:", authError);
+    if (!userData?.user) {
       setLoading(false);
       return;
     }
@@ -29,7 +28,7 @@ const MyComplaintsTable = () => {
       .order("created_at", { ascending: false });
 
     if (error) {
-      console.log("Fetch error:", error.message);
+      console.log(error.message);
     } else {
       setComplaints(data || []);
     }
@@ -38,10 +37,10 @@ const MyComplaintsTable = () => {
   }
 
   return (
-    <div className="w-full bg-white rounded-2xl border border-gray-200 shadow-[0_4px_20px_rgba(0,0,0,0.03)] overflow-hidden">
+    <>
+      <div className="w-full bg-white rounded-2xl border border-gray-200 shadow-[0_4px_20px_rgba(0,0,0,0.03)] overflow-hidden">
 
-      <div className="flex items-center justify-between px-6 py-5">
-        <div>
+        <div className="px-6 py-5">
           <h2 className="text-2xl font-bold text-gray-900">
             My Complaints
           </h2>
@@ -50,88 +49,167 @@ const MyComplaintsTable = () => {
             All complaints submitted by your account
           </p>
         </div>
-      </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
 
-          <thead>
-            <tr className="bg-[#F8F9FA] border-y border-gray-100 text-xs font-medium text-gray-500">
-              <th className="py-3.5 px-6">Complaint ID</th>
-              <th className="py-3.5 px-6">Complaint Title</th>
-              <th className="py-3.5 px-6">Category</th>
-              <th className="py-3.5 px-6">Submission Date</th>
-              <th className="py-3.5 px-6">Status</th>
-              <th className="py-3.5 px-6 text-right">Action</th>
-            </tr>
-          </thead>
-
-          <tbody className="divide-y divide-gray-100 text-sm">
-
-            {loading ? (
-              <tr>
-                <td colSpan="6" className="py-8 text-center text-gray-500">
-                  Loading complaints...
-                </td>
+            <thead>
+              <tr className="bg-[#F8F9FA] border-y border-gray-100 text-xs font-medium text-gray-500">
+                <th className="py-3.5 px-6">Complaint ID</th>
+                <th className="py-3.5 px-6">Complaint Title</th>
+                <th className="py-3.5 px-6">Category</th>
+                <th className="py-3.5 px-6">Submission Date</th>
+                <th className="py-3.5 px-6">Status</th>
+                <th className="py-3.5 px-6 text-right">Action</th>
               </tr>
-            ) : complaints.length === 0 ? (
-              <tr>
-                <td colSpan="6" className="py-8 text-center text-gray-500">
-                  No complaints found.
-                </td>
-              </tr>
-            ) : (
-              complaints.map((item) => (
-                <tr key={item.id}>
+            </thead>
 
-                  <td className="py-4 px-6 text-gray-500">
-                    {item.id.slice(0, 8)}
+            <tbody className="divide-y divide-gray-100 text-sm">
+
+              {loading ? (
+                <tr>
+                  <td colSpan="6" className="py-8 text-center">
+                    Loading complaints...
                   </td>
-
-                  <td className="py-4 px-6 text-gray-900 font-medium">
-                    {item.title}
-                  </td>
-
-                  <td className="py-4 px-6 text-gray-600">
-                    {item.category}
-                  </td>
-
-                  <td className="py-4 px-6 text-gray-500">
-                    {new Date(item.created_at).toLocaleDateString()}
-                  </td>
-
-                  <td className="py-4 px-6">
-                    <span className="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs">
-                      {item.status}
-                    </span>
-                  </td>
-
-                  <td className="py-4 px-6">
-                    <div className="flex items-center justify-end gap-3">
-
-                      <button className="text-blue-600 hover:underline">
-                        View
-                      </button>
-
-                      <button className="text-green-600 hover:underline">
-                        Edit
-                      </button>
-
-                      <button className="text-red-600 hover:underline">
-                        Delete
-                      </button>
-
-                    </div>
-                  </td>
-
                 </tr>
-              ))
-            )}
+              ) : complaints.length === 0 ? (
+                <tr>
+                  <td colSpan="6" className="py-8 text-center">
+                    No complaints found.
+                  </td>
+                </tr>
+              ) : (
+                complaints.map((item) => (
+                  <tr key={item.id}>
 
-          </tbody>
-        </table>
+                    <td className="py-4 px-6 text-gray-500">
+                      {item.id.slice(0, 8)}
+                    </td>
+
+                    <td className="py-4 px-6 text-gray-900 font-medium">
+                      {item.title}
+                    </td>
+
+                    <td className="py-4 px-6 text-gray-600">
+                      {item.category}
+                    </td>
+
+                    <td className="py-4 px-6 text-gray-500">
+                      {new Date(item.created_at).toLocaleDateString()}
+                    </td>
+
+                    <td className="py-4 px-6">
+                      <span className="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs">
+                        {item.status}
+                      </span>
+                    </td>
+
+                    <td className="py-4 px-6">
+                      <div className="flex items-center justify-end gap-3">
+
+                        <button
+                          onClick={() => setSelectedComplaint(item)}
+                          className="text-blue-600 hover:underline"
+                        >
+                          View
+                        </button>
+
+                        <button className="text-green-600 hover:underline">
+                          Edit
+                        </button>
+
+                        <button className="text-red-600 hover:underline">
+                          Delete
+                        </button>
+
+                      </div>
+                    </td>
+
+                  </tr>
+                ))
+              )}
+
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
+
+      {/* View Complaint Modal */}
+
+      {selectedComplaint && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+         <div className="bg-white rounded-2xl p-6 w-full max-w-lg">
+            <div className="flex justify-between items-center mb-5">
+              <h2 className="text-xl font-bold text-gray-900">
+                Complaint Details
+              </h2>
+
+              <button
+                onClick={() => setSelectedComplaint(null)}
+                className="text-gray-500 hover:text-red-500 text-xl"
+              >
+                ✕
+              </button>
+
+            </div>
+
+            <div className="space-y-4">
+
+              <div>
+                <p className="text-sm text-gray-500">Title</p>
+                <p className="font-semibold text-gray-900">
+                  {selectedComplaint.title}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-sm text-gray-500">Category</p>
+                <p className="font-semibold text-gray-900">
+                  {selectedComplaint.category}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-sm text-gray-500">Priority</p>
+                <p className="font-semibold text-gray-900">
+                  {selectedComplaint.priority}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-sm text-gray-500">Description</p>
+                <p className="text-gray-900">
+                  {selectedComplaint.description}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-sm text-gray-500">Status</p>
+                <p className="font-semibold text-gray-900">
+                  {selectedComplaint.status}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-sm text-gray-500">Submission Date</p>
+                <p className="text-gray-900">
+                  {new Date(selectedComplaint.created_at).toLocaleDateString()}
+                </p>
+              </div>
+
+            </div>
+
+            <button
+              onClick={() => setSelectedComplaint(null)}
+              className="w-full mt-6 bg-[#E6FF00] text-black font-semibold py-3 rounded-xl"
+            >
+              Close
+            </button>
+
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 
