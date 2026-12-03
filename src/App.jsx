@@ -3,7 +3,6 @@ import Login from "./Pages/Login";
 import SignUp from "./Pages/SignUp";
 import AdminDashboard from "./Pages/Admin.Dashboard";
 import StudentDashboard from "./Pages/StudentDashbord";
-import StudentStatsCards from "./Components/StudentStats";
 import MyComplaintsTable from "./Components/MyComplaints";
 import SubmitComplaintForm from "./Components/SubmitForm";
 
@@ -23,11 +22,9 @@ function AppRoutes() {
       />
 
       <Route path="/admin" element={<AdminDashboard />} />
-
       <Route path="/student" element={<StudentDashboard />}>
-        <Route index element={<StudentStatsCards />} />
-        <Route path="AllComplaints" element={<MyComplaintsTable/>} />
-        <Route path="submit" element={<SubmitComplaintForm />} />
+        <Route path="/student/AllComplaints" element={<MyComplaintsTable/>} />
+        <Route path="/student/SubmitForm" element={<SubmitComplaintForm />} />
       </Route>
     </Routes>
   );

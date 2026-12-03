@@ -1,4 +1,5 @@
 import RecentActivityTable from "../Components/Complaint";
+import { Outlet } from "react-router-dom";
 import StudentHeader from "../Components/StudentHeader";
 import StudentSidebar from "../Components/StudentSidebar";
 import StudentStatsCards from "../Components/StudentStats";
@@ -10,8 +11,8 @@ import StudentStatsCards from "../Components/StudentStats";
 
       <main className="flex-1">
        <StudentHeader/>
-       <StudentStatsCards/>
-       <RecentActivityTable/>
+       <Outlet/>
+    
       </main>
     </div>
   );
