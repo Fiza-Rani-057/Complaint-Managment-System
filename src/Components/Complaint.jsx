@@ -1,10 +1,9 @@
-
 import { useEffect, useState } from "react";
 import supabase from "../Pages/supabase";
-
 const RecentActivityTable = () => {
   const [complaints, setComplaints] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selectedComplaint, setSelectedComplaint] = useState(null);
 
   useEffect(() => {
     fetchComplaints();
@@ -36,11 +35,8 @@ const RecentActivityTable = () => {
 
   return (
     <div className="w-full bg-white rounded-2xl border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] overflow-hidden">
-
       <div className="flex items-center justify-between px-6 py-5">
-        <h2 className="text-gray-900 font-bold text-3xl">
-          Recent Complaints
-        </h2>
+        <h2 className="text-gray-900 font-bold text-3xl">Recent Complaints</h2>
       </div>
 
       <div className="overflow-x-auto">
@@ -56,7 +52,6 @@ const RecentActivityTable = () => {
           </thead>
 
           <tbody className="divide-y divide-gray-100 text-sm">
-
             {loading ? (
               <tr>
                 <td colSpan="5" className="py-6 text-center text-gray-500">
@@ -92,31 +87,84 @@ const RecentActivityTable = () => {
 
                   <td className="py-4 px-6">
                     <div className="flex items-center gap-3">
-
-                      <button className="text-blue-600 hover:underline">
+                      <button
+                        className="text-blue-600 hover:underline"
+                        onClick={() => setSelectedComplaint(item)}
+                      >
                         View
                       </button>
-
-                      <button className="text-green-600 hover:underline">
-                        Edit
-                      </button>
-
-                      <button className="text-red-600 hover:underline">
-                        Delete
-                      </button>
-
                     </div>
                   </td>
                 </tr>
               ))
             )}
-
           </tbody>
         </table>
       </div>
+      {/* View Complaint Modal */}
+      {selectedComplaint && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl p-6 w-full max-w-lg">
+            <div className="flex justify-between items-center mb-5">
+              <h2 className="text-xl font-bold text-gray-900">
+                Complaint Details
+              </h2>
+
+              <button
+                onClick={() => setSelectedComplaint(null)}
+                className="text-gray-500 text-xl"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <p className="text-sm text-gray-500">Title</p>
+                <p className="font-semibold text-gray-900">
+                  {selectedComplaint.title}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-sm text-gray-500">Category</p>
+                <p className="text-gray-900">{selectedComplaint.category}</p>
+              </div>
+
+              <div>
+                <p className="text-sm text-gray-500">Priority</p>
+                <p className="text-gray-900">{selectedComplaint.priority}</p>
+              </div>
+
+              <div>
+                <p className="text-sm text-gray-500">Description</p>
+                <p className="text-gray-900">{selectedComplaint.description}</p>
+              </div>
+
+              <div>
+                <p className="text-sm text-gray-500">Status</p>
+                <p className="text-gray-900">{selectedComplaint.status}</p>
+              </div>
+
+              <div>
+                <p className="text-sm text-gray-500">Date</p>
+                <p className="text-gray-900">
+                  {new Date(selectedComplaint.created_at).toLocaleDateString()}
+                </p>
+              </div>
+            </div>
+
+            <button
+              onClick={() => setSelectedComplaint(null)}
+              className="w-full mt-6 bg-[#E6FF00] text-black font-semibold py-3 rounded-xl"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
 
 export default RecentActivityTable;
-
