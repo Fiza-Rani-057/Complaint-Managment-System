@@ -1,13 +1,10 @@
 
 
-import { BrowserRouter , Routes, Route, useNavigate
-} from "react-router-dom";
-
+import { BrowserRouter , Routes, Route, useNavigate} from "react-router-dom";
 import Login from "./Pages/Login";
 import SignUp from "./Pages/SignUp";
 import AdminDashboard from "./Pages/Admin.Dashboard";
 import StudentDashboard from "./Pages/StudentDashbord";
-
 import StudentStatsCards from "./Components/StudentStats";
 import MyComplaintsTable from "./Components/MyComplaints";
 import SubmitComplaintForm from "./Components/SubmitForm";
