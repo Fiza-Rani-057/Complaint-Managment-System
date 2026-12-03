@@ -6,8 +6,6 @@ import { useNavigate } from "react-router-dom";
 const StudentSidebar = () => {
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
-
-  // }, []);
   useEffect(() => {
     async function getUser() {
       const { data, error } = await supabase.auth.getUser();
