@@ -6,19 +6,28 @@ import { useNavigate } from "react-router-dom";
 const StudentSidebar = () => {
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
+
+  // }, []);
   useEffect(() => {
     async function getUser() {
       const { data, error } = await supabase.auth.getUser();
+
+      console.log("User:", data.user);
+      console.log("Metadata:", data.user?.user_metadata);
+
       if (error) {
-        console.log(error.message);
+        console.log("Error:", error.message);
         return;
       }
+
       setUser(data.user);
     }
+
     getUser();
   }, []);
   async function handleLogout() {
-    const { error } = supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut();
+
     if (error) {
       console.log(error.message);
     } else {
