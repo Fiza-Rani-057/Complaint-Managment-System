@@ -22,6 +22,25 @@ const SubmitComplaintForm = () => {
       setLoading(false);
       return;
     }
+    const { error } = await supabase.from("complaints").insert([
+      {
+        user_id: userData.user.id,
+        title: title.trim(),
+        category: category,
+        priority: priority,
+        description: description.trim(),
+        status: "Pending",
+      },
+    ]);
+    if (error) {
+      setMessage(error.message);
+    } else {
+      setMessage("Compalint submitted successfully");
+      setTitle("");
+      setCategory("");
+      setPriority("");
+      setDescription("");
+    }
   }
   return (
     <div
@@ -41,7 +60,7 @@ const SubmitComplaintForm = () => {
       </div>
 
       {/* Form Fields */}
-      <form className="space-y-5">
+      <form className="space-y-5" onSubmit={handleSubmit}>
         {/* 1. Complaint Title */}
         <div>
           <label
@@ -52,6 +71,8 @@ const SubmitComplaintForm = () => {
           </label>
           <input
             id="title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
             type="text"
             placeholder="e.g., Wi-Fi not working in Lab 3"
             className="w-full px-4 py-2.5 text-sm text-gray-900 bg-white border border-gray-200 rounded-xl placeholder-gray-400 focus:outline-none focus:border-gray-400 transition-colors"
@@ -71,6 +92,8 @@ const SubmitComplaintForm = () => {
             <div className="relative">
               <select
                 id="category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
                 defaultValue=""
                 className="w-full appearance-none px-4 py-2.5 text-sm text-gray-900 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-gray-400 transition-colors"
               >
@@ -112,6 +135,8 @@ const SubmitComplaintForm = () => {
             <div className="relative">
               <select
                 id="priority"
+                value={priority}
+                onChange={(e) => setPriority(e.target.value)}
                 defaultValue="Medium"
                 className="w-full appearance-none px-4 py-2.5 text-sm text-gray-900 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-gray-400 transition-colors"
               >
@@ -149,10 +174,18 @@ const SubmitComplaintForm = () => {
           </label>
           <textarea
             id="description"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
             rows="4"
             placeholder="Describe the problem in detail, including location or room number..."
             className="w-full px-4 py-3 text-sm text-gray-900 bg-white border border-gray-200 rounded-xl placeholder-gray-400 focus:outline-none focus:border-gray-400 transition-colors resize-none"
-          ></textarea>
+          />
+          {message && (
+            <p
+              className={`text-sm font-medium 
+        ${message.includes("sucessfully") ? "text-green-600" : "text-red-500"}`}
+            ></p>
+          )}
         </div>
 
         {/* 5. Submit Button */}
