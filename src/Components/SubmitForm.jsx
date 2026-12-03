@@ -10,12 +10,18 @@ const SubmitComplaintForm = () => {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    setMessage("")
-    if(!title.trim() || !category.trim() ||!description.trim()){
+    setMessage("");
+    if (!title.trim() || !category.trim() || !description.trim()) {
       setMessage("Pleas3 fill all th erequired feilds");
       return;
     }
     setLoading(true);
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+    if (userError || !userData.user) {
+      setMessage("Please Login First");
+      setLoading(false);
+      return;
+    }
   }
   return (
     <div
