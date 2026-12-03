@@ -192,9 +192,10 @@ const SubmitComplaintForm = () => {
         <div className="pt-2 flex items-center justify-end">
           <button
             type="submit"
+            disabled={loading}
             className="w-full sm:w-auto bg-[#E6FF2B] hover:bg-[#d8f21d] text-gray-900 font-semibold text-sm px-6 py-3 rounded-xl transition-colors cursor-pointer"
           >
-            Submit Complaint
+            {loading ? "Submitting..." : "Submit Complaint"}
           </button>
         </div>
       </form>
