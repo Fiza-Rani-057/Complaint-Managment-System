@@ -1,6 +1,4 @@
-
-
-import { BrowserRouter , Routes, Route, useNavigate} from "react-router-dom";
+import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import Login from "./Pages/Login";
 import SignUp from "./Pages/SignUp";
 import AdminDashboard from "./Pages/Admin.Dashboard";
@@ -16,23 +14,19 @@ function AppRoutes() {
     <Routes>
       <Route
         path="/"
-        element={
-          <Login onSignUp={() => navigate("/signup")} />
-        }
+        element={<Login onSignUp={() => navigate("/signup")} />}
       />
 
       <Route
         path="/signup"
-        element={
-          <SignUp onSignin={() => navigate("/")} />
-        }
+        element={<SignUp onSignin={() => navigate("/")} />}
       />
 
       <Route path="/admin" element={<AdminDashboard />} />
 
       <Route path="/student" element={<StudentDashboard />}>
         <Route index element={<StudentStatsCards />} />
-        <Route path="complaints" element={<MyComplaintsTable />} />
+        <Route path="AllComplaints" element={<MyComplaintsTable/>} />
         <Route path="submit" element={<SubmitComplaintForm />} />
       </Route>
     </Routes>
@@ -48,4 +42,3 @@ function App() {
 }
 
 export default App;
-
