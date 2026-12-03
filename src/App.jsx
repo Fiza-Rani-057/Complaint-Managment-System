@@ -5,6 +5,8 @@ import AdminDashboard from "./Pages/Admin.Dashboard";
 import StudentDashboard from "./Pages/StudentDashbord";
 import MyComplaintsTable from "./Components/MyComplaints";
 import SubmitComplaintForm from "./Components/SubmitForm";
+import StudentStatsCards from "./Components/StudentStats";
+import RecentActivityTable from "./Components/Complaint";
 
 function AppRoutes() {
   const navigate = useNavigate();
@@ -23,7 +25,16 @@ function AppRoutes() {
 
       <Route path="/admin" element={<AdminDashboard />} />
       <Route path="/student" element={<StudentDashboard />}>
-        <Route path="/student/AllComplaints" element={<MyComplaintsTable/>} />
+        <Route
+          index
+          element={
+            <>
+              <StudentStatsCards />
+              <RecentActivityTable />
+            </>
+          }
+        />
+        <Route path="/student/AllComplaints" element={<MyComplaintsTable />} />
         <Route path="/student/SubmitForm" element={<SubmitComplaintForm />} />
       </Route>
     </Routes>

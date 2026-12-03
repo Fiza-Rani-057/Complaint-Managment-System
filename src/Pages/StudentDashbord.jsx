@@ -11,8 +11,10 @@ import StudentStatsCards from "../Components/StudentStats";
 
       <main className="flex-1">
        <StudentHeader/>
+        {/* <StudentStatsCards/>
+       <RecentActivityTable/> */}
        <Outlet/>
-    
+      
       </main>
     </div>
   );

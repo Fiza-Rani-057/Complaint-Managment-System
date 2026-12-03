@@ -3,7 +3,7 @@ import { useState } from "react";
 const SubmitComplaintForm = () => {
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("");
-  const [priority, setPriority] = useState("");
+  const [priority, setPriority] = useState("Medium");
   const [description, setDescription] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
@@ -11,37 +11,50 @@ const SubmitComplaintForm = () => {
   async function handleSubmit(e) {
     e.preventDefault();
     setMessage("");
-    if (!title.trim() || !category.trim() || !description.trim()) {
-      setMessage("Pleas3 fill all th erequired feilds");
+
+    if (!title.trim() || !category || !description.trim()) {
+      setMessage("Please fill all the required fields");
       return;
     }
+
     setLoading(true);
-    const { data: userData, error: userError } = await supabase.auth.getUser();
-    if (userError || !userData.user) {
-      setMessage("Please Login First");
-      setLoading(false);
-      return;
-    }
-    const { error } = await supabase.from("complaints").insert([
-      {
-        user_id: userData.user.id,
-        title: title.trim(),
-        category: category,
-        priority: priority,
-        description: description.trim(),
-        status: "Pending",
-      },
-    ]);
-    if (error) {
+
+    try {
+      const { data: userData, error: userError } =
+        await supabase.auth.getUser();
+
+      if (userError || !userData.user) {
+        setMessage("Please login first");
+        return;
+      }
+
+      const { error } = await supabase.from("complaints").insert([
+        {
+          user_id: userData.user.id,
+          title: title.trim(),
+          category,
+          priority,
+          description: description.trim(),
+          status: "Pending",
+        },
+      ]);
+
+      if (error) {
+        setMessage(error.message);
+      } else {
+        setMessage("Complaint submitted successfully!");
+        setTitle("");
+        setCategory("");
+        setPriority("Medium");
+        setDescription("");
+      }
+    } catch (error) {
       setMessage(error.message);
-    } else {
-      setMessage("Compalint submitted successfully");
-      setTitle("");
-      setCategory("");
-      setPriority("");
-      setDescription("");
+    } finally {
+      setLoading(false);
     }
   }
+
   return (
     <div
       className="w-full max-w-3xl mt-5 mx-auto bg-white
@@ -182,9 +195,14 @@ const SubmitComplaintForm = () => {
           />
           {message && (
             <p
-              className={`text-sm font-medium 
-        ${message.includes("sucessfully") ? "text-green-600" : "text-red-500"}`}
-            ></p>
+              className={`text-sm font-medium mt-2 ${
+                message.includes("successfully")
+                  ? "text-green-600"
+                  : "text-red-500"
+              }`}
+            >
+              {message}
+            </p>
           )}
         </div>
 
