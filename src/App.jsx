@@ -1,9 +1,17 @@
 
-import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+
+import { BrowserRouter , Routes, Route, useNavigate
+} from "react-router-dom";
+
 import Login from "./Pages/Login";
 import SignUp from "./Pages/SignUp";
 import AdminDashboard from "./Pages/Admin.Dashboard";
 import StudentDashboard from "./Pages/StudentDashbord";
+
+import StudentStatsCards from "./Components/StudentStats";
+import MyComplaintsTable from "./Components/MyComplaints";
+import SubmitComplaintForm from "./Components/SubmitForm";
+
 function AppRoutes() {
   const navigate = useNavigate();
 
@@ -12,20 +20,28 @@ function AppRoutes() {
       <Route
         path="/"
         element={
-          <Login onSignUp={() => navigate("/Signup")} />
+          <Login onSignUp={() => navigate("/signup")} />
         }
       />
+
       <Route
         path="/signup"
         element={
           <SignUp onSignin={() => navigate("/")} />
         }
       />
+
       <Route path="/admin" element={<AdminDashboard />} />
-      <Route path="/student" element={<StudentDashboard />} />
+
+      <Route path="/student" element={<StudentDashboard />}>
+        <Route index element={<StudentStatsCards />} />
+        <Route path="complaints" element={<MyComplaintsTable />} />
+        <Route path="submit" element={<SubmitComplaintForm />} />
+      </Route>
     </Routes>
   );
 }
+
 function App() {
   return (
     <BrowserRouter>
@@ -33,29 +49,6 @@ function App() {
     </BrowserRouter>
   );
 }
+
 export default App;
 
-
-// import StudentSidebar from "./Components/StudentSidebar";
-// import StudentHeader from "./Components/StudentHeader";
-// import StudentStatsCards from "./Components/StudentStats";
-// import RecentActivityTable from "./Components/Complaint";
-// import StudentDashboard from "./Pages/StudentDashbord";
-// import SubmitComplaintForm from "./Components/SubmitForm";
-// import MyComplaintsTable from "./Components/MyComplaints";
- 
-
-//  function App(){
-//   return(
-//     <>
-//     {/* <StudentSidebar/> */}
-//     {/* <StudentHeader/> */}
-//     {/* <StudentStatsCards/> */}
-//     {/* <RecentActivityTable/> */}
-//     <StudentDashboard/>
-//     {/* <MyComplaintsTable/> */}
-//     {/* <SubmitComplaintForm/> */}
-//     </>
-//   )
-//  }
-//  export default App;
