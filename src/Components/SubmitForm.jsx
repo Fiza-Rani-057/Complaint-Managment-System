@@ -107,7 +107,6 @@ const SubmitComplaintForm = () => {
                 id="category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                defaultValue=""
                 className="w-full appearance-none px-4 py-2.5 text-sm text-gray-900 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-gray-400 transition-colors"
               >
                 <option value="" disabled>
@@ -150,7 +149,6 @@ const SubmitComplaintForm = () => {
                 id="priority"
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                defaultValue="Medium"
                 className="w-full appearance-none px-4 py-2.5 text-sm text-gray-900 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-gray-400 transition-colors"
               >
                 <option value="Low">Low</option>
