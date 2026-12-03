@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import supabase from "../Pages/supabase";
 
@@ -6,7 +5,16 @@ const MyComplaintsTable = () => {
   const [complaints, setComplaints] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedComplaint, setSelectedComplaint] = useState(null);
+  const [editingComplaint, setEditingComplaint] = useState(null);
 
+  const [editForm, setEditForm] = useState({
+    title: "",
+    category: "",
+    priority: "Medium",
+    description: "",
+  });
+
+  const [saving, setSaving] = useState(false);
   useEffect(() => {
     fetchComplaints();
   }, []);
@@ -35,15 +43,41 @@ const MyComplaintsTable = () => {
 
     setLoading(false);
   }
+  async function handleUpdate(e) {
+    e.preventDefault();
+    setSaving(true);
+
+    const { error } = await supabase
+      .from("complaints")
+      .update({
+        title: editForm.title,
+        category: editForm.category,
+        priority: editForm.priority,
+        description: editForm.description,
+      })
+      .eq("id", editingComplaint.id);
+
+    if (error) {
+      alert(error.message);
+    } else {
+      setComplaints((prev) =>
+        prev.map((item) =>
+          item.id === editingComplaint.id ? { ...item, ...editForm } : item,
+        ),
+      );
+
+      setEditingComplaint(null);
+    alert("Updated Sucessfully");
+    }
+
+    setSaving(false);
+  }
 
   return (
     <>
       <div className="w-full bg-white rounded-2xl border border-gray-200 shadow-[0_4px_20px_rgba(0,0,0,0.03)] overflow-hidden">
-
         <div className="px-6 py-5">
-          <h2 className="text-2xl font-bold text-gray-900">
-            My Complaints
-          </h2>
+          <h2 className="text-2xl font-bold text-gray-900">My Complaints</h2>
 
           <p className="text-sm text-gray-500 mt-0.5">
             All complaints submitted by your account
@@ -52,7 +86,6 @@ const MyComplaintsTable = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
-
             <thead>
               <tr className="bg-[#F8F9FA] border-y border-gray-100 text-xs font-medium text-gray-500">
                 <th className="py-3.5 px-6">Complaint ID</th>
@@ -65,7 +98,6 @@ const MyComplaintsTable = () => {
             </thead>
 
             <tbody className="divide-y divide-gray-100 text-sm">
-
               {loading ? (
                 <tr>
                   <td colSpan="6" className="py-8 text-center">
@@ -81,7 +113,6 @@ const MyComplaintsTable = () => {
               ) : (
                 complaints.map((item) => (
                   <tr key={item.id}>
-
                     <td className="py-4 px-6 text-gray-500">
                       {item.id.slice(0, 8)}
                     </td>
@@ -90,9 +121,7 @@ const MyComplaintsTable = () => {
                       {item.title}
                     </td>
 
-                    <td className="py-4 px-6 text-gray-600">
-                      {item.category}
-                    </td>
+                    <td className="py-4 px-6 text-gray-600">{item.category}</td>
 
                     <td className="py-4 px-6 text-gray-500">
                       {new Date(item.created_at).toLocaleDateString()}
@@ -106,7 +135,6 @@ const MyComplaintsTable = () => {
 
                     <td className="py-4 px-6">
                       <div className="flex items-center justify-end gap-3">
-
                         <button
                           onClick={() => setSelectedComplaint(item)}
                           className="text-blue-600 hover:underline"
@@ -114,21 +142,31 @@ const MyComplaintsTable = () => {
                           View
                         </button>
 
-                        <button className="text-green-600 hover:underline">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingComplaint(item);
+
+                            setEditForm({
+                              title: item.title,
+                              category: item.category,
+                              priority: item.priority,
+                              description: item.description,
+                            });
+                          }}
+                          className="text-green-600 hover:underline"
+                        >
                           Edit
                         </button>
 
                         <button className="text-red-600 hover:underline">
                           Delete
                         </button>
-
                       </div>
                     </td>
-
                   </tr>
                 ))
               )}
-
             </tbody>
           </table>
         </div>
@@ -138,7 +176,7 @@ const MyComplaintsTable = () => {
 
       {selectedComplaint && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-         <div className="bg-white rounded-2xl p-6 w-full max-w-lg">
+          <div className="bg-white rounded-2xl p-6 w-full max-w-lg">
             <div className="flex justify-between items-center mb-5">
               <h2 className="text-xl font-bold text-gray-900">
                 Complaint Details
@@ -150,11 +188,9 @@ const MyComplaintsTable = () => {
               >
                 ✕
               </button>
-
             </div>
 
             <div className="space-y-4">
-
               <div>
                 <p className="text-sm text-gray-500">Title</p>
                 <p className="font-semibold text-gray-900">
@@ -178,9 +214,7 @@ const MyComplaintsTable = () => {
 
               <div>
                 <p className="text-sm text-gray-500">Description</p>
-                <p className="text-gray-900">
-                  {selectedComplaint.description}
-                </p>
+                <p className="text-gray-900">{selectedComplaint.description}</p>
               </div>
 
               <div>
@@ -196,7 +230,6 @@ const MyComplaintsTable = () => {
                   {new Date(selectedComplaint.created_at).toLocaleDateString()}
                 </p>
               </div>
-
             </div>
 
             <button
@@ -205,8 +238,101 @@ const MyComplaintsTable = () => {
             >
               Close
             </button>
-
           </div>
+        </div>
+      )}
+
+      {/* Edit Complaint Modal */}
+
+      {editingComplaint && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <form
+            onSubmit={handleUpdate}
+            className="bg-white rounded-2xl p-6 w-full max-w-lg space-y-4 max-h-[90vh] overflow-y-auto"
+          >
+            <div className="flex justify-between items-center">
+              <h2 className="text-xl font-bold text-gray-900">
+                Edit Complaint
+              </h2>
+
+              <button
+                type="button"
+                onClick={() => setEditingComplaint(null)}
+                className="text-gray-500 text-xl"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-2">Title</label>
+              <input
+                type="text"
+                value={editForm.title}
+                onChange={(e) =>
+                  setEditForm({ ...editForm, title: e.target.value })
+                }
+                className="w-full border border-gray-300 rounded-xl p-3 text-gray-900"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-2">Category</label>
+              <select
+                value={editForm.category}
+                onChange={(e) =>
+                  setEditForm({ ...editForm, category: e.target.value })
+                }
+                className="w-full border border-gray-300 rounded-xl p-3 text-gray-900"
+                required
+              >
+                <option value="">Select Category</option>
+                <option value="IT">IT</option>
+                <option value="Electricity">Electricity</option>
+                <option value="Water">Water</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-2">Priority</label>
+              <select
+                value={editForm.priority}
+                onChange={(e) =>
+                  setEditForm({ ...editForm, priority: e.target.value })
+                }
+                className="w-full border border-gray-300 rounded-xl p-3 text-gray-900"
+              >
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Description
+              </label>
+              <textarea
+                value={editForm.description}
+                onChange={(e) =>
+                  setEditForm({ ...editForm, description: e.target.value })
+                }
+                className="w-full border border-gray-300 rounded-xl p-3 text-gray-900"
+                rows="4"
+                required
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={saving}
+              className="w-full bg-[#E6FF00] text-black font-semibold py-3 rounded-xl disabled:opacity-50"
+            >
+              {saving ? "Updating..." : "Save Changes"}
+            </button>
+          </form>
         </div>
       )}
     </>
