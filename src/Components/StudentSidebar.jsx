@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 const StudentSidebar = () => {
   const [user, setUser] = useState("");
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   useEffect(() => {
     async function getUser() {
       const { data, error } = await supabase.auth.getUser();
@@ -14,16 +14,14 @@ const StudentSidebar = () => {
         return;
       }
       setUser(data.user);
-      console.log(data.user.user_metadata);
     }
     getUser();
   }, []);
-  async function handleLogout(){
-    const {error} = supabase.auth.signOut();
-    if(error){
-      console.log(error.message)
-    }
-    else{
+  async function handleLogout() {
+    const { error } = supabase.auth.signOut();
+    if (error) {
+      console.log(error.message);
+    } else {
       navigate("/");
     }
   }
@@ -124,8 +122,9 @@ const StudentSidebar = () => {
           <span>
             {user && (
               <div>
-                <h3>{user.user_metadata?.name}</h3>
-                <p>{user.email}</p>
+                <h3>{user?.user_metadata?.full_name || "Student"}</h3>
+
+                <p>{user?.email}</p>
               </div>
             )}
           </span>
