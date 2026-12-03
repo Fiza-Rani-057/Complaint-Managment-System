@@ -17,7 +17,6 @@ const StudentSidebar = () => {
         console.log("Error:", error.message);
         return;
       }
-
       setUser(data.user);
     }
 
