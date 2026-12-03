@@ -1,7 +1,21 @@
 
 import { NavLink } from "react-router-dom";
+import supabase from "../Pages/supabase";
+import { useState,useEffect } from "react";
 
 const StudentSidebar = () => {
+  const [user,setUser] = useState("");
+  useEffect(()=>{
+    async function getUser(){
+      const {data , error} = await supabase.auth.getUser();
+      if(error){
+        console.log(error.message)
+        return;
+      }
+      setUser(data.user)
+    }
+    getUser();
+  }, []);
   const linkStyle = ({ isActive }) =>
     `flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm transition-colors ${
       isActive
