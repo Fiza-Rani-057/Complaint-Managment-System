@@ -1,21 +1,32 @@
-
 import { NavLink } from "react-router-dom";
 import supabase from "../Pages/supabase";
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 const StudentSidebar = () => {
-  const [user,setUser] = useState("");
-  useEffect(()=>{
-    async function getUser(){
-      const {data , error} = await supabase.auth.getUser();
-      if(error){
-        console.log(error.message)
+  const [user, setUser] = useState("");
+  const navigate = useNavigate()
+  useEffect(() => {
+    async function getUser() {
+      const { data, error } = await supabase.auth.getUser();
+      if (error) {
+        console.log(error.message);
         return;
       }
-      setUser(data.user)
+      setUser(data.user);
+      console.log(data.user.user_metadata);
     }
     getUser();
   }, []);
+  async function handleLogout(){
+    const {error} = supabase.auth.signOut();
+    if(error){
+      console.log(error.message)
+    }
+    else{
+      navigate("/");
+    }
+  }
   const linkStyle = ({ isActive }) =>
     `flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm transition-colors ${
       isActive
@@ -34,7 +45,6 @@ const StudentSidebar = () => {
         </div>
 
         <nav className="space-y-2">
-
           {/* Dashboard */}
           <NavLink to="/student" end className={linkStyle}>
             <svg
@@ -53,10 +63,7 @@ const StudentSidebar = () => {
           </NavLink>
 
           {/* My Complaints */}
-          <NavLink
-            to="/student/AllComplaints"
-            className={linkStyle}
-          >
+          <NavLink to="/student/AllComplaints" className={linkStyle}>
             <svg
               className="w-5 h-5 shrink-0"
               fill="none"
@@ -74,10 +81,7 @@ const StudentSidebar = () => {
           </NavLink>
 
           {/* Submit Complaint */}
-          <NavLink
-            to="/student/SubmitForm"
-            className={linkStyle}
-          >
+          <NavLink to="/student/SubmitForm" className={linkStyle}>
             <svg
               className="w-5 h-5 shrink-0"
               fill="none"
@@ -90,23 +94,15 @@ const StudentSidebar = () => {
                 strokeLinejoin="round"
                 d="M12 5v14m-7-7h14"
               />
-              <rect
-                x="3"
-                y="3"
-                width="18"
-                height="18"
-                rx="3"
-              />
+              <rect x="3" y="3" width="18" height="18" rx="3" />
             </svg>
             <span>Submit Complaint</span>
           </NavLink>
-
         </nav>
       </div>
 
       {/* Bottom Section */}
       <div className="space-y-2 pt-4">
-
         {/* User Profile */}
         <a
           href="#profile"
@@ -125,12 +121,20 @@ const StudentSidebar = () => {
               d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
             />
           </svg>
-          <span>User Profile</span>
+          <span>
+            {user && (
+              <div>
+                <h3>{user.user_metadata?.name}</h3>
+                <p>{user.email}</p>
+              </div>
+            )}
+          </span>
         </a>
 
         {/* Logout */}
         <a
           href="#logout"
+          onClick={handleLogout}
           className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-[#D1D5DB] hover:bg-white/5 hover:text-white text-sm transition-colors"
         >
           <svg
@@ -148,7 +152,6 @@ const StudentSidebar = () => {
           </svg>
           <span>Logout</span>
         </a>
-
       </div>
     </aside>
   );
