@@ -10,9 +10,6 @@ const StudentSidebar = () => {
     async function getUser() {
       const { data, error } = await supabase.auth.getUser();
 
-      console.log("User:", data.user);
-      console.log("Metadata:", data.user?.user_metadata);
-
       if (error) {
         console.log("Error:", error.message);
         return;
