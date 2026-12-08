@@ -1,21 +1,22 @@
 
+import { Outlet } from "react-router-dom";
 import Sidebar from "../Components/adminSidebar";
 import Header from "../Components/adminHeder";
-import ComplaintsTable from "../Components/AllComplaints";
 
-function AdminComplaints() {
+function AdminDashboard() {
   return (
     <div className="flex min-h-screen w-full bg-white">
       <Sidebar />
 
-      <main className="flex-1 min-w-0 p-6">
+      <main className="flex-1 min-w-0">
         <Header />
-        <ComplaintsTable />
+        <Outlet />
       </main>
     </div>
   );
 }
 
-export default AdminComplaints;
+export default AdminDashboard;
+
 
 

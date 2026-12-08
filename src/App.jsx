@@ -1,19 +1,17 @@
-
 import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 
 import Login from "./Pages/Login";
 import SignUp from "./Pages/SignUp";
 import AdminDashboard from "./Pages/Admin.Dashboard";
+import ComplaintsTable from "./Components/AllComplaints";
+import StatsCards from "./Components/adminStats";
 import StudentDashboard from "./Pages/StudentDashbord";
 
 import MyComplaintsTable from "./Components/MyComplaints";
 import SubmitComplaintForm from "./Components/SubmitForm";
 import StudentStatsCards from "./Components/StudentStats";
 import RecentActivityTable from "./Components/Complaint";
-
-// Admin Components
-import ComplaintsTable from "./Components/AllComplaints";
-// import AdminUsers from "./Pages/AdminUsers";
+import Users from "./Components/Users";
 
 function AppRoutes() {
   const navigate = useNavigate();
@@ -24,16 +22,24 @@ function AppRoutes() {
         path="/"
         element={<Login onSignUp={() => navigate("/signup")} />}
       />
-
       <Route
         path="/signup"
         element={<SignUp onSignin={() => navigate("/")} />}
       />
+      <Route path="/admin" element={<AdminDashboard />}>
+        <Route
+          index
+          element={
+            <>
+              <StatsCards />
+              <ComplaintsTable />
+            </>
+          }
+        />
 
-      {/* Admin Routes */}
-      <Route path="/admin" element={<AdminDashboard />} />
-    <Route path="/admin/complaints" element={<ComplaintsTable />} />
-      {/* <Route path="/admin/users" element={<AdminUsers />} /> */}
+        <Route path="complaints" element={<ComplaintsTable />} />
+        <Route path="users" element={<Users />} />
+      </Route>
 
       {/* Student Routes */}
       <Route path="/student" element={<StudentDashboard />}>
@@ -46,16 +52,8 @@ function AppRoutes() {
             </>
           }
         />
-
-        <Route
-          path="AllComplaints"
-          element={<MyComplaintsTable />}
-        />
-
-        <Route
-          path="SubmitForm"
-          element={<SubmitComplaintForm />}
-        />
+        <Route path="AllComplaints" element={<MyComplaintsTable />} />
+        <Route path="SubmitForm" element={<SubmitComplaintForm />} />
       </Route>
     </Routes>
   );
