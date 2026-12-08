@@ -12,8 +12,8 @@ import StudentStatsCards from "./Components/StudentStats";
 import RecentActivityTable from "./Components/Complaint";
 
 // Admin Components
-import AllComplaints from "./Pages/AdminComplaints";
-import AdminUsers from "./Pages/AdminUsers";
+import ComplaintsTable from "./Components/AllComplaints";
+// import AdminUsers from "./Pages/AdminUsers";
 
 function AppRoutes() {
   const navigate = useNavigate();
@@ -32,8 +32,8 @@ function AppRoutes() {
 
       {/* Admin Routes */}
       <Route path="/admin" element={<AdminDashboard />} />
-      <Route path="/admin/complaints" element={<AllComplaints />} />
-      <Route path="/admin/users" element={<AdminUsers />} />
+    <Route path="/admin/complaints" element={<ComplaintsTable />} />
+      {/* <Route path="/admin/users" element={<AdminUsers />} /> */}
 
       {/* Student Routes */}
       <Route path="/student" element={<StudentDashboard />}>
