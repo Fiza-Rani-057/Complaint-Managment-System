@@ -33,7 +33,7 @@ function StatsCards() {
             <i className="fa-regular fa-clock text-base" aria-hidden="true" />
           </div>
           <div>
-            <p className="text-xs font-medium text-[#6B7280]">Pending Action</p>
+            <p className="text-xs font-medium text-[#6B7280]">Pending</p>
             <p className="text-2xl font-bold text-[#111827] mt-0.5">0</p>
           </div>
         </div>
@@ -46,7 +46,7 @@ function StatsCards() {
             <i className="fa-solid fa-bolt text-base" aria-hidden="true" />
           </div>
           <div>
-            <p className="text-xs font-medium text-[#6B7280]">Urgent</p>
+            <p className="text-xs font-medium text-[#6B7280]">In Progress</p>
             <p className="text-2xl font-bold text-[#111827] mt-0.5">0</p>
           </div>
         </div>
@@ -62,7 +62,7 @@ function StatsCards() {
             />
           </div>
           <div>
-            <p className="text-xs font-medium text-[#6B7280]">Resolved Today</p>
+            <p className="text-xs font-medium text-[#6B7280]">Resolved </p>
             <p className="text-2xl font-bold text-[#111827] mt-0.5">0</p>
           </div>
         </div>

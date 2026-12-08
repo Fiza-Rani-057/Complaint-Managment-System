@@ -1,12 +1,19 @@
+
 import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+
 import Login from "./Pages/Login";
 import SignUp from "./Pages/SignUp";
 import AdminDashboard from "./Pages/Admin.Dashboard";
 import StudentDashboard from "./Pages/StudentDashbord";
+
 import MyComplaintsTable from "./Components/MyComplaints";
 import SubmitComplaintForm from "./Components/SubmitForm";
 import StudentStatsCards from "./Components/StudentStats";
 import RecentActivityTable from "./Components/Complaint";
+
+// Admin Components
+import AllComplaints from "./Pages/AdminComplaints";
+import AdminUsers from "./Pages/AdminUsers";
 
 function AppRoutes() {
   const navigate = useNavigate();
@@ -23,7 +30,12 @@ function AppRoutes() {
         element={<SignUp onSignin={() => navigate("/")} />}
       />
 
+      {/* Admin Routes */}
       <Route path="/admin" element={<AdminDashboard />} />
+      <Route path="/admin/complaints" element={<AllComplaints />} />
+      <Route path="/admin/users" element={<AdminUsers />} />
+
+      {/* Student Routes */}
       <Route path="/student" element={<StudentDashboard />}>
         <Route
           index
@@ -34,8 +46,16 @@ function AppRoutes() {
             </>
           }
         />
-        <Route path="/student/AllComplaints" element={<MyComplaintsTable />} />
-        <Route path="/student/SubmitForm" element={<SubmitComplaintForm />} />
+
+        <Route
+          path="AllComplaints"
+          element={<MyComplaintsTable />}
+        />
+
+        <Route
+          path="SubmitForm"
+          element={<SubmitComplaintForm />}
+        />
       </Route>
     </Routes>
   );
