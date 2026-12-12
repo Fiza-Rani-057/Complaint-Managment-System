@@ -43,35 +43,47 @@ const MyComplaintsTable = () => {
 
     setLoading(false);
   }
-  async function handleUpdate(e) {
-    e.preventDefault();
-    setSaving(true);
+async function handleUpdate(e) {
+  e.preventDefault();
+  setSaving(true);
 
-    const { error } = await supabase
-      .from("complaints")
-      .update({
-        title: editForm.title,
-        category: editForm.category,
-        priority: editForm.priority,
-        description: editForm.description,
-      })
-      .eq("id", editingComplaint.id);
+  const { data: userData } = await supabase.auth.getUser();
 
-    if (error) {
-      alert(error.message);
-    } else {
-      setComplaints((prev) =>
-        prev.map((item) =>
-          item.id === editingComplaint.id ? { ...item, ...editForm } : item,
-        ),
-      );
-
-      setEditingComplaint(null);
-      alert("Updated Sucessfully");
-    }
-
+  if (!userData.user) {
+    alert("Please login again.");
     setSaving(false);
+    return;
   }
+
+  const { data, error } = await supabase
+    .from("complaints")
+    .update({
+      title: editForm.title,
+      category: editForm.category,
+      priority: editForm.priority,
+      description: editForm.description,
+    })
+    .eq("id", editingComplaint.id)
+    .eq("user_id", userData.user.id)
+    .select();
+
+  if (error) {
+    alert(error.message);
+  } else if (!data || data.length === 0) {
+    alert("Update failed. Check UPDATE RLS policy.");
+  } else {
+    setComplaints((prev) =>
+      prev.map((item) =>
+        item.id === editingComplaint.id ? { ...item, ...data[0] } : item
+      )
+    );
+
+    setEditingComplaint(null);
+    alert("Updated Successfully!");
+  }
+
+  setSaving(false);
+}
   async function handleDelete() {
     const { data, error } = await supabase
       .from("complaints")
