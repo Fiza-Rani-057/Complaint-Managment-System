@@ -1,71 +1,115 @@
+import React, { useEffect, useState } from "react";
+import supabase from "../Pages/supabase";
+
 function StatsCards() {
+  const [stats, setStats] = useState({
+    total: 0,
+    pending: 0,
+    inProgress: 0,
+    resolved: 0,
+  });
+const fetchStats = async () => {
+  const { count, error } = await supabase
+    .from("complaints")
+    .select("*", { count: "exact", head: true });
+
+  console.log("Complaint Count:", count);
+  console.log("Count Error:", error);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  setStats((prev) => ({
+    ...prev,
+    total: count || 0,
+  }));
+};
+
+  useEffect(() => {
+    fetchStats();
+
+    const channel = supabase
+      .channel("admin-complaints-stats")
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "complaints",
+        },
+        () => {
+          fetchStats();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, []);
+
   return (
     <section className="space-y-4 p-2">
       <h1 className="text-2xl font-bold text-[#111827] tracking-tight p-2">
-      Welcome  Admin
+        Welcome Admin
       </h1>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div
-          className="bg-[#FFFFFF] border border-[#E5E7EB]
-         rounded-xl p-5 flex flex-col items-start gap-3 shadow-md"
-        >
+
+        {/* Total */}
+        <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 flex flex-col items-start gap-3 shadow-md">
           <div className="w-11 h-11 rounded-lg bg-[#090A0C] text-[#E6FF00] flex items-center justify-center">
-            <i
-              className="fa-solid fa-folder-open text-base"
-              aria-hidden="true"
-            />
+            <i className="fa-solid fa-folder-open text-base" />
           </div>
           <div>
             <p className="text-xs font-medium text-[#6B7280]">Total</p>
-            <p className="text-2xl font-bold text-[#111827] mt-0.5">0</p>
+            <p className="text-2xl font-bold text-[#111827] mt-0.5">
+              {stats.total}
+            </p>
           </div>
         </div>
 
-        <div
-          className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-xl p-5
-         flex flex-col items-start gap-3 shadow-md"
-        >
-          <div
-            className="w-11 h-11 rounded-lg bg-[#090A0C] text-[#E6FF00]
-           flex items-center justify-center "
-          >
-            <i className="fa-regular fa-clock text-base" aria-hidden="true" />
+        {/* Pending */}
+        <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 flex flex-col items-start gap-3 shadow-md">
+          <div className="w-11 h-11 rounded-lg bg-[#090A0C] text-[#E6FF00] flex items-center justify-center">
+            <i className="fa-regular fa-clock text-base" />
           </div>
           <div>
             <p className="text-xs font-medium text-[#6B7280]">Pending</p>
-            <p className="text-2xl font-bold text-[#111827] mt-0.5">0</p>
+            <p className="text-2xl font-bold text-[#111827] mt-0.5">
+              {stats.pending}
+            </p>
           </div>
         </div>
 
-        <div
-          className="bg-[#FFFFFF] border border-[#E5E7EB] 
-        rounded-xl p-5 flex flex-col items-start gap-3 shadow-md"
-        >
+        {/* In Progress */}
+        <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 flex flex-col items-start gap-3 shadow-md">
           <div className="w-11 h-11 rounded-lg bg-[#090A0C] text-[#E6FF00] flex items-center justify-center">
-            <i className="fa-solid fa-bolt text-base" aria-hidden="true" />
+            <i className="fa-solid fa-bolt text-base" />
           </div>
           <div>
             <p className="text-xs font-medium text-[#6B7280]">In Progress</p>
-            <p className="text-2xl font-bold text-[#111827] mt-0.5">0</p>
+            <p className="text-2xl font-bold text-[#111827] mt-0.5">
+              {stats.inProgress}
+            </p>
           </div>
         </div>
 
-        <div
-          className="bg-[#FFFFFF] border border-[#E5E7EB] 
-        rounded-xl p-5 flex flex-col items-start gap-3 shadow-md"
-        >
+        {/* Resolved */}
+        <div className="bg-white border border-[#E5E7EB] rounded-xl p-5 flex flex-col items-start gap-3 shadow-md">
           <div className="w-11 h-11 rounded-lg bg-[#090A0C] text-[#E6FF00] flex items-center justify-center">
-            <i
-              className="fa-solid fa-circle-check text-base"
-              aria-hidden="true"
-            />
+            <i className="fa-solid fa-circle-check text-base" />
           </div>
           <div>
-            <p className="text-xs font-medium text-[#6B7280]">Resolved </p>
-            <p className="text-2xl font-bold text-[#111827] mt-0.5">0</p>
+            <p className="text-xs font-medium text-[#6B7280]">Resolved</p>
+            <p className="text-2xl font-bold text-[#111827] mt-0.5">
+              {stats.resolved}
+            </p>
           </div>
         </div>
+
       </div>
     </section>
   );
