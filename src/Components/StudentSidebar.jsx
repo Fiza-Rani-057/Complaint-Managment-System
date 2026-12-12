@@ -9,7 +9,6 @@ const StudentSidebar = () => {
 
   useEffect(() => {
     async function getUser() {
-      // Get logged-in user
       const { data: authData, error: authError } =
         await supabase.auth.getUser();
 
