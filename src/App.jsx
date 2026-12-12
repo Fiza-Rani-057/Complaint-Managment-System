@@ -40,6 +40,7 @@ function AppRoutes() {
         <Route path="complaints" element={<ComplaintsTable />} />
         <Route path="users" element={<Users />} />
       </Route>
+      
 
       {/* Student Routes */}
       <Route path="/student" element={<StudentDashboard />}>

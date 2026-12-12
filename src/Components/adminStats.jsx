@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import supabase from "../Pages/supabase";
-
 function StatsCards() {
+
   const [stats, setStats] = useState({
     total: 0,
     pending: 0,
@@ -60,6 +60,7 @@ const fetchStats = async () => {
   }, []);
 
   return (
+  
     <section className="space-y-4 p-2">
       <h1 className="text-2xl font-bold text-[#111827] tracking-tight p-2">
         Welcome Admin
