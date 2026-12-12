@@ -1,24 +1,44 @@
-import { NavLink } from "react-router-dom";
+
+import { NavLink, useNavigate } from "react-router-dom";
 import supabase from "../Pages/supabase";
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 
 const StudentSidebar = () => {
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
+
   useEffect(() => {
     async function getUser() {
-      const { data, error } = await supabase.auth.getUser();
+      // Get logged-in user
+      const { data: authData, error: authError } =
+        await supabase.auth.getUser();
 
-      if (error) {
-        console.log("Error:", error.message);
+      if (authError || !authData.user) {
+        console.log("Auth Error:", authError?.message);
         return;
       }
-      setUser(data.user);
+
+      // Fetch profile from profiles table
+      const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("full_name, email")
+        .eq("id", authData.user.id)
+        .single();
+
+      if (profileError) {
+        console.log("Profile Error:", profileError.message);
+        return;
+      }
+
+      setUser({
+        full_name: profile.full_name,
+        email: profile.email,
+      });
     }
 
     getUser();
   }, []);
+
   async function handleLogout() {
     const { error } = await supabase.auth.signOut();
 
@@ -28,6 +48,7 @@ const StudentSidebar = () => {
       navigate("/");
     }
   }
+
   const linkStyle = ({ isActive }) =>
     `flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm transition-colors ${
       isActive
@@ -46,15 +67,8 @@ const StudentSidebar = () => {
         </div>
 
         <nav className="space-y-2">
-          {/* Dashboard */}
           <NavLink to="/student" end className={linkStyle}>
-            <svg
-              className="w-5 h-5 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              viewBox="0 0 24 24"
-            >
+            <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
               <rect x="3" y="3" width="8" height="8" rx="1.5" />
               <rect x="13" y="3" width="8" height="5" rx="1.5" />
               <rect x="13" y="10" width="8" height="11" rx="1.5" />
@@ -63,38 +77,16 @@ const StudentSidebar = () => {
             <span>Dashboard</span>
           </NavLink>
 
-          {/* My Complaints */}
           <NavLink to="/student/AllComplaints" className={linkStyle}>
-            <svg
-              className="w-5 h-5 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"
-              />
+            <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
             </svg>
             <span>My Complaints</span>
           </NavLink>
 
-          {/* Submit Complaint */}
           <NavLink to="/student/SubmitForm" className={linkStyle}>
-            <svg
-              className="w-5 h-5 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M12 5v14m-7-7h14"
-              />
+            <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14m-7-7h14" />
               <rect x="3" y="3" width="18" height="18" rx="3" />
             </svg>
             <span>Submit Complaint</span>
@@ -105,32 +97,20 @@ const StudentSidebar = () => {
       {/* Bottom Section */}
       <div className="space-y-2 pt-4">
         {/* User Profile */}
-        <a
-          href="#profile"
-          className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-[#D1D5DB] hover:bg-white/5 hover:text-white text-sm transition-colors"
-        >
-          <svg
-            className="w-5 h-5 text-gray-400 shrink-0"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-            />
+        <div className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-[#D1D5DB] text-sm">
+          <svg className="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
           </svg>
-          <span>
-            {user && (
-              <div>
-                <h3>{user?.full_name || "Student"}</h3>
-                   <p>{user?.email}</p>
-              </div>
-            )}
-          </span>
-        </a>
+
+          <div className="min-w-0">
+            <h3 className="font-medium truncate">
+              {user?.full_name || "Student"}
+            </h3>
+            <p className="text-xs text-gray-400 truncate">
+              {user?.email}
+            </p>
+          </div>
+        </div>
 
         {/* Logout */}
         <a
@@ -138,18 +118,8 @@ const StudentSidebar = () => {
           onClick={handleLogout}
           className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-[#D1D5DB] hover:bg-white/5 hover:text-white text-sm transition-colors"
         >
-          <svg
-            className="w-5 h-5 text-gray-400 shrink-0"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-            />
+          <svg className="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
           </svg>
           <span>Logout</span>
         </a>
