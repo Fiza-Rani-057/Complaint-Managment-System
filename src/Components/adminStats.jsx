@@ -9,22 +9,31 @@ function StatsCards() {
     resolved: 0,
   });
 const fetchStats = async () => {
-  const { count, error } = await supabase
+  const { data, error } = await supabase
     .from("complaints")
-    .select("*", { count: "exact", head: true });
+    .select("status");
 
-  console.log("Complaint Count:", count);
-  console.log("Count Error:", error);
+  console.log("Stats Data:", data);
+  console.log("Stats Error:", error);
+
 
   if (error) {
-    alert(error.message);
+    console.log("Error:", error.message);
     return;
   }
 
-  setStats((prev) => ({
-    ...prev,
-    total: count || 0,
-  }));
+  setStats({
+    total: data.length,
+    pending: data.filter(
+      (item) => item.status?.trim().toLowerCase() === "pending"
+    ).length,
+    inProgress: data.filter(
+      (item) => item.status?.trim().toLowerCase() === "in progress"
+    ).length,
+    resolved: data.filter(
+      (item) => item.status?.trim().toLowerCase() === "resolved"
+    ).length,
+  });
 };
 
   useEffect(() => {
