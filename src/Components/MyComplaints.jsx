@@ -171,7 +171,7 @@ async function handleUpdate(e) {
                           onClick={() => setSelectedComplaint(item)}
                           className="text-blue-600 hover:underline"
                         >
-                          View
+                         <i class="fa-solid fa-eye"></i>
                         </button>
 
                         <button
@@ -188,14 +188,14 @@ async function handleUpdate(e) {
                           }}
                           className="text-green-600 hover:underline"
                         >
-                          Edit
+                          <i class="fa-solid fa-pen-to-square"></i>
                         </button>
 
                         <button
                           className="text-red-600 hover:underline"
                           onClick={() => setDeleteComplaint(item)}
                         >
-                          Delete
+                       <i class="fa-solid fa-trash"></i>
                         </button>
                       </div>
                     </td>

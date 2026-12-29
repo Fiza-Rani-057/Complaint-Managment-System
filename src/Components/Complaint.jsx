@@ -91,7 +91,7 @@ const RecentActivityTable = () => {
                         className="text-blue-600 hover:underline"
                         onClick={() => setSelectedComplaint(item)}
                       >
-                        View
+                      <i class="fa-solid fa-eye"></i>
                       </button>
                     </div>
                   </td>
